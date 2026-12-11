@@ -449,17 +449,17 @@ function fmtDate(s){if(!s)return"";var a=s.split("-");return a.length===3?a[1]+"
 function money(n){return Number(n||0).toLocaleString("zh-TW",{maximumFractionDigits:2})}
 function renderLedger(){
 var today=todayISO();
-var cats=["早餐","午餐","晚餐","飲料","交通","機票","住宿","購物","門票","其他"];
+var cats=["早餐","午餐","晚餐","飲料","交通","購物","門票","機票","住宿","其他"];
 var html='<section class="card"><div class="ledger-head"><h3>旅費</h3><span class="ledger-local">僅保存在此瀏覽器</span></div><form id="ledgerForm" class="ledger-form">'+
 '<div class="ledger-two"><div class="ledger-field"><label for="ledgerDate">日期</label><input id="ledgerDate" name="date" type="date" value="'+today+'" required></div><div class="ledger-field"><label for="ledgerCategory">項目</label><select id="ledgerCategory" name="category">'+cats.map(function(c){return'<option>'+c+'</option>'}).join("")+'</select></div></div>'+
 '<div class="ledger-field"><label for="ledgerAmount">金額</label><div class="ledger-money"><input id="ledgerAmount" name="amount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="輸入金額" required><select id="ledgerCurrency" name="currency" aria-label="幣別"><option value="JPY">日幣 JPY</option><option value="TWD">台幣 TWD</option></select></div></div>'+
 '<div class="ledger-field"><label for="ledgerDetail">明細</label><input id="ledgerDetail" name="detail" type="text" maxlength="100" placeholder="例如：便利商店早餐、清水寺門票"></div>'+
 '<button class="ledger-submit" type="submit">＋ 新增一筆</button></form>'+
 '<div class="ledger-summary"><div class="ledger-total"><small>日幣合計</small><b>¥ <span id="totalJPY">0</span></b></div><div class="ledger-total"><small>台幣合計</small><b>NT$ <span id="totalTWD">0</span></b></div></div>'+
-'<hr class="sep"><div class="ledger-head"><h3>明細記記錄</h3><span class="note">共 '+LED.length+' 筆</span></div><div id="ledgerEntries" class="ledger-list">';
+'<hr class="sep"><div class="ledger-head"><h3>帳簿明細</h3><span class="note">共 '+LED.length+' 筆</span></div><div id="ledgerEntries" class="ledger-list">';
 if(!LED.length)html+='<div class="ledger-empty">還沒有記帳紀錄，新增第一筆旅費吧！</div>';
 else html+=LED.slice().sort(function(a,b){return (b.date||"").localeCompare(a.date||"")||(b.id||0)-(a.id||0)}).map(function(x){return'<div class="ledger-entry"><div class="ledger-entry-main"><div class="ledger-entry-top"><span>'+safe(fmtDate(x.date))+'</span><span class="ledger-cat">'+safe(x.category)+'</span></div><div class="ledger-detail">'+(safe(x.detail)||'—')+'</div><div class="ledger-amount">'+(x.currency==="TWD"?"NT$ ":"¥ ")+money(x.amount)+'</div></div><button class="ledger-delete" type="button" data-ledger-delete="'+safe(x.id)+'" aria-label="刪除此筆紀錄">×</button></div>'}).join("");
-html+='</div><p class="note">紀錄只會保存在目前裝置與瀏覽器，不會與其他旅伴同步。請勿清除瀏覽器網站資料，以免遺失紀錄。</p></section>';
+html+='</div><p class="note">記錄只會保存在目前裝置與瀏覽器，不會與其他旅伴同步。請勿清除瀏覽器網站資料，以免遺失記錄。</p></section>';
 $("dv").innerHTML=html;
 var jpy=LED.filter(function(x){return x.currency==="JPY"}).reduce(function(a,x){return a+Number(x.amount||0)},0),twd=LED.filter(function(x){return x.currency==="TWD"}).reduce(function(a,x){return a+Number(x.amount||0)},0);
 $("totalJPY").textContent=money(jpy);$("totalTWD").textContent=money(twd);
