@@ -157,6 +157,57 @@ button,input{touch-action:manipulation;-webkit-appearance:none;appearance:none}
 .cd b{font-size:16px}
 .cd span{font-size:11px}
 .ah{cursor:pointer}
+
+/* 頂端導覽：維持紙白底色，選取時不變色 */
+.chip.overview-chip,.chip.ledger-chip{background:var(--paper);color:var(--ink);border-color:var(--ink)}
+.chip.on,.chip.overview-chip.on,.chip.ledger-chip.on{background:var(--paper)!important;color:var(--ink)!important;border-color:var(--ink)!important;box-shadow:none!important;animation:none!important}
+/* The todo row must not inherit the drifting cloud animation. */
+#addrow{animation:none!important;transform:none!important;position:relative;left:auto;right:auto}
+#addrow.cl{animation:none!important}
+#addrow input{display:block!important}
+#addrow .ah{display:none!important}
+.todo .add{align-items:center}
+.todo .add input{min-height:44px}
+/* Ledger page */
+.ledger-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.ledger-head h3{margin:0;font-size:21px;font-weight:400}
+.ledger-local{font-size:11px;background:#B9DAA5;border:2px solid var(--ink);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.ledger-form{display:grid;gap:11px}
+.ledger-field{display:grid;gap:5px;min-width:0}
+.ledger-field label{font-size:13px}
+.ledger-field input,.ledger-field select{width:100%;min-width:0;min-height:46px;padding:8px 12px;border:3px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);font:inherit;font-size:16px}
+.ledger-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ledger-money{display:grid;grid-template-columns:minmax(0,1fr) 105px;gap:8px}
+.ledger-submit{width:100%;min-height:48px;border:3px solid var(--ink);border-radius:16px;background:#434343;color:#E6B8AF;font:inherit;font-size:17px;cursor:pointer}
+.ledger-submit:active{transform:scale(.98)}
+.ledger-summary{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.ledger-total{border:3px solid var(--ink);border-radius:16px;padding:9px 11px;background:#F6D27A}
+.ledger-total:nth-child(2){background:#A8D3E6}
+.ledger-total small{display:block;font-size:12px}
+.ledger-total b{font-size:19px;font-weight:400;overflow-wrap:anywhere}
+.ledger-list{display:grid;gap:8px}
+.ledger-entry{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;border:2px solid rgba(62,58,57,.45);border-radius:15px;padding:9px 10px;background:#fff}
+.ledger-entry-main{min-width:0}
+.ledger-entry-top{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px}
+.ledger-cat{background:#D9D2E9;border-radius:999px;padding:1px 8px}
+.ledger-detail{font-size:14px;overflow-wrap:anywhere}
+.ledger-amount{font-size:17px;font-weight:700;white-space:nowrap}
+.ledger-delete{width:32px;height:32px;border:2px solid var(--ink);border-radius:10px;background:#F2A497;color:var(--ink);font:inherit;font-size:19px;cursor:pointer}
+.ledger-empty{font-size:13px;text-align:center;opacity:.7;padding:16px 4px}
+.ledger-photo-link{display:inline-block;margin-top:7px;font-size:12px;color:#434343;text-decoration:underline;text-decoration-style:dotted}
+/* Animated original superhero-cartoon accents: bold outlines, flat colors, large eyes */
+#sc .hero-squad{transform-box:fill-box;transform-origin:center;animation:squad-float 3.6s ease-in-out infinite}
+#sc .hero-cape{animation:cape-flutter 1.2s ease-in-out infinite alternate;transform-origin:center}
+#sc .hero-spark{animation:sparkle 1.8s ease-in-out infinite}
+@keyframes squad-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes cape-flutter{to{transform:rotate(9deg)}}
+@keyframes sparkle{0%,100%{opacity:.35;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+@media(max-width:390px){.ledger-two{grid-template-columns:1fr}.ledger-money{grid-template-columns:minmax(0,1fr) 95px}.ledger-head h3{font-size:19px}}
+
+
+/* 總覽中段快速跳轉按鈕 */
+.jump button,.jump button:nth-child(n),.jump button.on,.jump button.on:nth-child(n){background:#434343!important;color:#E6B8AF!important;border-color:#434343!important}
+.jump button:active{background:#434343!important;color:#E6B8AF!important;animation:none!important}
 </style>
 </head>
 <body>
@@ -165,12 +216,12 @@ button,input{touch-action:manipulation;-webkit-appearance:none;appearance:none}
 <symbol id="home" viewBox="0 0 32 28"><path d="M3 14 16 3l13 11h-4v12H7V14Z" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2" stroke-linejoin="round"/><rect x="13" y="17" width="6" height="9" fill="#F2A497" stroke="#3E3A39" stroke-width="2"/></symbol>
 </svg>
 
-<nav aria-label="日期選單"><div class="bar"><button class="chip" data-i="o">總覽<small>旅程</small></button><div class="chips" id="chips"></div></div></nav>
+<nav aria-label="總覽、記帳與日期選單"><div class="bar"><button class="chip overview-chip" data-i="o">總覽<small>旅程</small></button><button class="chip ledger-chip" data-i="b">記帳<small>帳本</small></button><div class="chips" id="chips"></div></div></nav>
 
 <main class="wrap">
 <div id="ov">
 <section class="card hero" id="top">
-<svg id="hs" viewBox="0 0 360 220" role="button" tabindex="0" aria-label="繪本風景點插圖，點一下切換景點" style="cursor:pointer">
+<svg id="hs" viewBox="0 0 360 220" role="button" tabindex="0" aria-label="飛天小女警風格原創景點插圖，點一下切換景點" style="cursor:pointer">
 <rect width="360" height="220" fill="#A8D3E6"/>
 <g class="sn"><circle cx="292" cy="52" r="26" fill="#F6D27A" stroke="#3E3A39" stroke-width="3"/></g>
 <g class="cl" transform="translate(24 28)"><path d="M6 26a10 10 0 0 1 4-19 14 14 0 0 1 26-3 12 12 0 0 1 20 10 8 8 0 0 1-2 12Z" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/></g>
@@ -208,7 +259,7 @@ button,input{touch-action:manipulation;-webkit-appearance:none;appearance:none}
 <h2 id="s4">個人待辦</h2>
 <section class="card todo">
 <div id="tl"></div>
-<div class="add cl" id="addrow"><span class="ah">新增待辦</span><input id="ni" maxlength="40" placeholder="輸入待辦事項" aria-label="新增待辦"><button class="plus" id="plus" aria-label="新增待辦">＋</button></div>
+<div class="add" id="addrow"><input id="ni" maxlength="40" placeholder="輸入待辦事項" aria-label="輸入新增待辦"><button class="plus" id="plus" aria-label="新增待辦">＋</button></div>
 <p class="note">可自行新增/移除，不影響他人使用</p>
 </section>
 </div>
@@ -244,15 +295,15 @@ $("stayc").innerHTML=H.map(hot).join("")+'<p class="note">入住與退房日期�
 function mh(){var n=document.querySelector("nav"),j=document.querySelector(".jump"),s=document.documentElement.style;s.setProperty("--nh",n.offsetHeight+"px");s.setProperty("--jh",(j.offsetHeight||56)+"px")}
 addEventListener("resize",mh);addEventListener("load",mh);
 function show(v,top){
-cur=v;var o=v==="o";$("ov").hidden=!o;$("dv").hidden=o;mh();
+cur=v;var o=v==="o",book=v==="b";$("ov").hidden=!o;$("dv").hidden=o;mh();
 document.querySelectorAll(".chip").forEach(function(b){var on=b.dataset.i===String(v);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
-var ch=document.querySelector(".chip.on");if(ch&&ch.dataset.i!=="o")ch.scrollIntoView({inline:"center",block:"nearest"});
-if(!o){var x=D[v],h='<section class="card"><div class="dh" style="--dc:var(--'+x.c+')"><span class="badge">Day '+(v+1)+'</span><h3>'+x.t+'</h3><p>'+x.d+'（'+x.w+'）・'+x.a+'</p></div><div class="tl">';
+var ch=document.querySelector(".chip.on");if(ch&&ch.dataset.i!=="o"&&ch.dataset.i!=="b")ch.scrollIntoView({inline:"center",block:"nearest"});
+if(book){renderLedger();}
+else if(!o){var x=D[v],h='<section class="card"><div class="dh" style="--dc:var(--'+x.c+')"><span class="badge">Day '+(v+1)+'</span><h3>'+x.t+'</h3><p>'+x.d+'（'+x.w+'）・'+x.a+'</p></div><div class="tl">';
 x.s.forEach(function(s,k){var a=nm(s),q=s[3]||(SK.test(a)?"":a.replace(/／/g," "));h+='<div class="it" style="--i:'+k+'"><span class="time">'+s[0]+'</span><p class="pl">'+s[1]+(q?'<a class="mp" href="'+mu(q)+'" target="_blank" rel="noopener">map</a>':'')+'</p>'+tags(s[2])+'</div>'});
 h+='</div>'+(x.c=="yellow"?'<p class="note">比賽行程依賽程安排，確定後可再補上。</p>':'')+'<hr class="sep"><p class="lb">'+(v==12?"今日退房":"今晚住宿")+'</p>'+hot(H[LD[v]])+(NT[v]?'<p class="note">'+NT[v]+'</p>':'')+'</section>';
 $("dv").innerHTML=h}
 if(top)scrollTo({top:0,behavior:rm()?"auto":"smooth"})}
-document.addEventListener("click",function(e){var b=e.target.closest("[data-i]");if(b){show(b.dataset.i==="o"?"o":+b.dataset.i,true);return}var j=e.target.closest("[data-j]");if(j){document.querySelectorAll(".jump button").forEach(function(x){x.classList.toggle("on",x===j)});var t=$(j.dataset.j),n=document.querySelector("nav"),jb=document.querySelector(".jump"),y=t.getBoundingClientRect().top+(window.pageYOffset||0)-n.getBoundingClientRect().bottom-jb.offsetHeight-8;window.scrollTo(0,Math.max(0,y))}});
 // countdown
 (function(){var now=new Date(),st=new Date("2027-05-14T00:00:00+08:00"),en=new Date("2027-05-27T00:00:00+08:00"),el=$("cd");
 if(now<st){el.innerHTML="<span>距離出發還有</span><b>"+Math.ceil((st-now)/864e5)+" 天</b>"}
@@ -273,8 +324,9 @@ var SC=[
 {n:"箕面・勝尾寺的達摩",s:HL+pines([40,76],170)+pines([300,330],170)+'<g class="rk"><circle cx="180" cy="124" r="52" fill="#F2A497"/><path d="M150 150Q180 178 210 150Z" fill="#F6D27A"/><ellipse cx="180" cy="112" rx="36" ry="28" fill="#FFFCF6"/><circle cx="166" cy="110" r="7" fill="#FFFCF6"/><circle cx="194" cy="110" r="7" fill="#3E3A39"/><path d="M158 98q8-6 16 0M186 98q8-6 16 0M168 126q12 8 24 0" fill="none"/></g>'},
 {n:"姬路城",s:HL+pines([36],170)+pines([326],170)+ca(150,1.1)+ca(290,.5)},
 {n:"回程・關西機場",s:'<rect x="-4" y="160" width="368" height="30" fill="#A8D3E6"/><path d="M30 176h30M240 178h40" fill="none"/><rect x="40" y="148" width="90" height="14" fill="#FFFCF6"/><rect x="60" y="136" width="50" height="12" fill="#F6D27A"/><g class="bb"><use href="#plane" x="150" y="36" width="170" height="120"/></g>'}
-],DS=[0,0,1,2,3,4,4,4,4,5,6,7,8];
-function setSc(i,today){hi=i;var g=$("sc");g.classList.remove("pp");void g.getBoundingClientRect();g.innerHTML=SC[i].s;g.classList.add("pp");$("cap").textContent=(today?"今日景點｜":"")+SC[i].n+"・點圖換景點"}
+ ],DS=[0,0,1,2,3,4,4,4,4,5,6,7,8];
+var HEROART='<g class="hero-squad" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"><g transform="translate(260 132)"><path class="hero-cape" d="M-9 22Q-34 42-25 53Q-8 47 2 30Z" fill="#F2A497"/><path d="M-15 12Q-12 35 0 38Q12 35 15 12Z" fill="#F2A497"/><circle cy="-2" r="22" fill="#FFE0C8"/><path d="M-21-7Q-20-29 0-26Q22-24 22-6L13-15L5-22L-8-13Z" fill="#E8A84A"/><ellipse cx="-8" cy="0" rx="5" ry="7" fill="#fff"/><ellipse cx="8" cy="0" rx="5" ry="7" fill="#fff"/><circle cx="-7" cy="1" r="2.5" fill="#3E3A39" stroke="none"/><circle cx="9" cy="1" r="2.5" fill="#3E3A39" stroke="none"/><path d="M-4 11Q0 14 4 11" fill="none" stroke-width="2"/><path d="M-10 19L-17 30M10 19L17 30" fill="none" stroke-width="3"/></g><g transform="translate(302 145) scale(.78)"><path class="hero-cape" d="M-9 22Q-34 42-25 53Q-8 47 2 30Z" fill="#A8D3E6"/><path d="M-15 12Q-12 35 0 38Q12 35 15 12Z" fill="#A8D3E6"/><circle cy="-2" r="22" fill="#FFE0C8"/><path d="M-22-8Q-22-29 0-26Q22-24 22-6L13-15L5-22L-8-13Z" fill="#3E3A39"/><ellipse cx="-8" cy="0" rx="5" ry="7" fill="#fff"/><ellipse cx="8" cy="0" rx="5" ry="7" fill="#fff"/><circle cx="-7" cy="1" r="2.5" fill="#3E3A39" stroke="none"/><circle cx="9" cy="1" r="2.5" fill="#3E3A39" stroke="none"/><path d="M-4 11Q0 14 4 11" fill="none" stroke-width="2"/><path d="M-10 19L-17 30M10 19L17 30" fill="none" stroke-width="3"/></g><g transform="translate(338 150) scale(.62)"><path class="hero-cape" d="M-9 22Q-34 42-25 53Q-8 47 2 30Z" fill="#B9DAA5"/><path d="M-15 12Q-12 35 0 38Q12 35 15 12Z" fill="#B9DAA5"/><circle cy="-2" r="22" fill="#FFE0C8"/><path d="M-21-7Q-20-29 0-26Q22-24 22-6L13-15L5-22L-8-13Z" fill="#B76E9D"/><ellipse cx="-8" cy="0" rx="5" ry="7" fill="#fff"/><ellipse cx="8" cy="0" rx="5" ry="7" fill="#fff"/><circle cx="-7" cy="1" r="2.5" fill="#3E3A39" stroke="none"/><circle cx="9" cy="1" r="2.5" fill="#3E3A39" stroke="none"/><path d="M-4 11Q0 14 4 11" fill="none" stroke-width="2"/><path d="M-10 19L-17 30M10 19L17 30" fill="none" stroke-width="3"/></g><path class="hero-spark" d="M238 92l4 9 9 4-9 4-4 9-4-9-9-4 9-4Z" fill="#F6D27A"/><path class="hero-spark" d="M328 96l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z" fill="#F6D27A"/></g>';
+function setSc(i,today){hi=i;var g=$("sc");g.classList.remove("pp");void g.getBoundingClientRect();g.innerHTML=SC[i].s+HEROART;g.classList.add("pp");$("cap").textContent=(today?"今日景點｜":"")+safe(SC[i].n)+"・點圖換景點"}
 $("hs").addEventListener("click",function(){setSc((hi+1)%SC.length,false)});
 $("hs").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();setSc((hi+1)%SC.length,false)}});
 // personal todo (saved in this browser only)
@@ -285,22 +337,43 @@ function sv(){try{localStorage.setItem(K,JSON.stringify(TD))}catch(e){}}
 function E(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function item(o,arr,i){
 var r=E("div","ti"),l=E("label"),c=E("input"),bx=E("span","bx"),tt=E("span","tt",o.t);
-c.type="checkbox";c.checked=!!o.d;c.onchange=function(){o.d=c.checked?1:0;sv()};
-l.append(c,bx,tt);r.append(l);
+c.type="checkbox";c.checked=!!o.d;c.onchange=function(){o.d=c.checked?1:0;sv()};l.append(c,bx,tt);r.append(l);
 if(o.sub){var g=E("button","tg",o.open?"－":"＋");g.setAttribute("aria-label","展開或收合"+o.t);g.setAttribute("aria-expanded",o.open?"true":"false");g.onclick=function(){o.open=!o.open;sv();rt()};r.append(g)}
-var x=E("button","del","×");x.setAttribute("aria-label","刪除"+o.t);x.onclick=function(){arr.splice(i,1);sv();rt()};r.append(x);
-return r}
-function rt(){var b=$("tl");b.textContent="";TD.forEach(function(o,i){b.append(item(o,TD,i));
-if(o.sub&&o.open){var p=E("div","sub");o.sub.forEach(function(s,k){p.append(item(s,o.sub,k))});
-var a=E("div","add"),inp=E("input"),pl=E("button","plus","＋");inp.maxLength=40;inp.placeholder="新增"+o.t+"項目";inp.setAttribute("aria-label","新增"+o.t+"項目");pl.setAttribute("aria-label","新增");
-var go=function(){var v=inp.value.trim();if(!v)return;o.sub.push({t:v,d:0});sv();rt()};
-pl.onclick=go;inp.onkeydown=function(e){if(e.key==="Enter"&&!e.isComposing)go()};a.append(inp,pl);p.append(a);b.append(p)}})}
-function col(){$("addrow").classList.add("cl")}
-function add(){var v=$("ni").value.trim();if(!v){col();return}TD.push({t:v,d:0});$("ni").value="";sv();rt();$("ni").focus()}
-function exp(){$("addrow").classList.remove("cl");$("ni").focus()}
-$("plus").onclick=function(){if($("addrow").classList.contains("cl"))exp();else add()};
-$("addrow").addEventListener("click",function(e){if(this.classList.contains("cl")&&e.target!==$("plus"))exp()});
-$("ni").onkeydown=function(e){if(e.key==="Enter"&&!e.isComposing&&this.value.trim())add()};
+var x=E("button","del","×");x.setAttribute("aria-label","刪除"+o.t);x.onclick=function(){arr.splice(i,1);sv();rt()};r.append(x);return r}
+function rt(){var b=$("tl");b.textContent="";TD.forEach(function(o,i){b.append(item(o,TD,i));if(o.sub&&o.open){var p=E("div","sub");o.sub.forEach(function(s,k){p.append(item(s,o.sub,k))});var a=E("div","add"),inp=E("input"),pl=E("button","plus","＋");inp.maxLength=40;inp.placeholder="新增"+o.t+"項目";inp.setAttribute("aria-label","新增"+o.t+"項目");var go=function(){var v=inp.value.trim();if(!v)return;o.sub.push({t:v,d:0});sv();rt()};pl.onclick=go;inp.onkeydown=function(e){if(e.key==="Enter"&&!e.isComposing)go()};a.append(inp,pl);p.append(a);b.append(p)}})}
+function add(){var v=$("ni").value.trim();if(!v)return;TD.push({t:v,d:0});$("ni").value="";sv();rt();$("ni").focus()}
+$("plus").onclick=add;
+$("ni").onkeydown=function(e){if(e.key==="Enter"&&!e.isComposing)add()};
+rt();
+
+// Personal expense ledger: localStorage persists across browser restarts on this device.
+var BK="wmg2027-personal-ledger-v1",LED=[];
+try{var br=localStorage.getItem(BK);if(br)LED=JSON.parse(br)}catch(e){}
+if(!Array.isArray(LED))LED=[];
+function saveLedger(){try{localStorage.setItem(BK,JSON.stringify(LED))}catch(e){alert("瀏覽器儲存空間不足，請先匯出或刪除部分紀錄。")}}
+function todayISO(){var d=new Date(),m=String(d.getMonth()+1).padStart(2,"0"),day=String(d.getDate()).padStart(2,"0");return d.getFullYear()+"-"+m+"-"+day}
+function safe(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function fmtDate(s){if(!s)return"";var a=s.split("-");return a.length===3?a[1]+"/"+a[2]:s}
+function money(n){return Number(n||0).toLocaleString("zh-TW",{maximumFractionDigits:2})}
+function renderLedger(){
+var today=todayISO();
+var cats=["早餐","午餐","晚餐","飲料","購物","門票","其他"];
+var html='<section class="card"><div class="ledger-head"><h3>我的旅費記帳</h3><span class="ledger-local">僅保存在此瀏覽器</span></div><form id="ledgerForm" class="ledger-form">'+
+'<div class="ledger-two"><div class="ledger-field"><label for="ledgerDate">日期</label><input id="ledgerDate" name="date" type="date" value="'+today+'" required></div><div class="ledger-field"><label for="ledgerCategory">項目</label><select id="ledgerCategory" name="category">'+cats.map(function(c){return'<option>'+c+'</option>'}).join("")+'</select></div></div>'+
+'<div class="ledger-field"><label for="ledgerAmount">金額</label><div class="ledger-money"><input id="ledgerAmount" name="amount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="輸入金額" required><select id="ledgerCurrency" name="currency" aria-label="幣別"><option value="JPY">日幣 JPY</option><option value="TWD">台幣 TWD</option></select></div></div>'+
+'<div class="ledger-field"><label for="ledgerDetail">細項</label><input id="ledgerDetail" name="detail" type="text" maxlength="100" placeholder="例如：便利商店早餐、清水寺門票"></div>'+
+'<button class="ledger-submit" type="submit">＋ 新增一筆紀錄</button></form>'+
+'<div class="ledger-summary"><div class="ledger-total"><small>日幣合計</small><b>¥ <span id="totalJPY">0</span></b></div><div class="ledger-total"><small>台幣合計</small><b>NT$ <span id="totalTWD">0</span></b></div></div>'+
+'<hr class="sep"><div class="ledger-head"><h3>記帳明細</h3><span class="note">共 '+LED.length+' 筆</span></div><div id="ledgerEntries" class="ledger-list">';
+if(!LED.length)html+='<div class="ledger-empty">還沒有記帳紀錄，新增第一筆旅費吧！</div>';
+else html+=LED.slice().sort(function(a,b){return (b.date||"").localeCompare(a.date||"")||(b.id||0)-(a.id||0)}).map(function(x){return'<div class="ledger-entry"><div class="ledger-entry-main"><div class="ledger-entry-top"><span>'+safe(fmtDate(x.date))+'</span><span class="ledger-cat">'+safe(x.category)+'</span></div><div class="ledger-detail">'+(safe(x.detail)||'—')+'</div><div class="ledger-amount">'+(x.currency==="TWD"?"NT$ ":"¥ ")+money(x.amount)+'</div></div><button class="ledger-delete" type="button" data-ledger-delete="'+safe(x.id)+'" aria-label="刪除此筆紀錄">×</button></div>'}).join("");
+html+='</div><p class="note">紀錄只會保存在目前裝置與瀏覽器，不會與其他旅伴同步。請勿清除瀏覽器網站資料，以免遺失紀錄。</p></section>';
+$("dv").innerHTML=html;
+var jpy=LED.filter(function(x){return x.currency==="JPY"}).reduce(function(a,x){return a+Number(x.amount||0)},0),twd=LED.filter(function(x){return x.currency==="TWD"}).reduce(function(a,x){return a+Number(x.amount||0)},0);
+$("totalJPY").textContent=money(jpy);$("totalTWD").textContent=money(twd);
+$("ledgerForm").addEventListener("submit",function(e){e.preventDefault();var f=e.currentTarget,fd=new FormData(f),amount=Number(fd.get("amount"));if(!Number.isFinite(amount)||amount<=0){$("ledgerAmount").focus();return}LED.push({id:Date.now()+Math.floor(Math.random()*1000),date:String(fd.get("date")||todayISO()),category:String(fd.get("category")||"其他"),amount:amount,currency:String(fd.get("currency")||"JPY"),detail:String(fd.get("detail")||"").trim()});saveLedger();renderLedger();});
+$("ledgerEntries").addEventListener("click",function(e){var b=e.target.closest("[data-ledger-delete]");if(!b)return;var id=Number(b.dataset.ledgerDelete);LED=LED.filter(function(x){return Number(x.id)!==id});saveLedger();renderLedger()});
+}
 setSc(typeof cur==="number"?DS[cur]:0,typeof cur==="number");rt();show(cur,false);
 
 </script>
