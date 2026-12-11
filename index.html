@@ -23,9 +23,19 @@ nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--
 .wrap{max-width:520px;margin:0 auto;padding:16px 14px 40px}
 .card{background:var(--paper);border:3px solid var(--ink);border-radius:28px;padding:16px;margin:0 0 18px;overflow:hidden}
 .hero{padding:0}
-.hero #hs{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;height:auto;border-bottom:3px solid var(--ink);cursor:pointer;transform:scale(1.035);animation:scene-flight 3.2s ease-in-out infinite alternate;will-change:transform}
-@keyframes scene-flight{from{transform:translateX(-8px) scale(1.035)}to{transform:translateX(8px) scale(1.035)}}
-@media(prefers-reduced-motion:reduce){.hero #hs{animation:none;transform:none;will-change:auto}}
+ .scene-stage{position:relative;width:100%;overflow:hidden;border-bottom:3px solid var(--ink);line-height:0}
+.hero #hs{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;height:auto;cursor:pointer;transform:none;animation:none;will-change:auto}
+.scene-decor{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
+.scene-cloud{animation:cloud-drift 12s ease-in-out infinite alternate;transform-box:fill-box}
+.scene-cloud-b{animation-duration:16s;animation-direction:alternate-reverse}
+.scene-glints{transform-box:fill-box;transform-origin:center;animation:glint 3.4s ease-in-out infinite}
+.scene-water{animation:water-shimmer 3.8s ease-in-out infinite alternate}
+.scene-leaf{transform-box:fill-box;transform-origin:bottom center;animation:leaf-sway 3.2s ease-in-out infinite alternate}
+@keyframes cloud-drift{from{translate:-5px 0}to{translate:7px 2px}}
+@keyframes glint{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes water-shimmer{from{opacity:.35;translate:0 0}to{opacity:.9;translate:3px -2px}}
+@keyframes leaf-sway{from{rotate:-5deg}to{rotate:5deg}}
+@media(prefers-reduced-motion:reduce){.scene-decor *{animation:none!important}}
 .hero .tx{padding:16px 18px 20px;text-align:center}
 h1{margin:0;font-size:32px;line-height:1.25;font-weight:400}
 .sub{margin:6px 0 14px;font-size:14px}
@@ -197,20 +207,12 @@ button,input{touch-action:manipulation;-webkit-appearance:none;appearance:none}
 .ledger-delete{width:32px;height:32px;border:2px solid var(--ink);border-radius:10px;background:#F2A497;color:var(--ink);font:inherit;font-size:19px;cursor:pointer}
 .ledger-empty{font-size:13px;text-align:center;opacity:.7;padding:16px 4px}
 .ledger-photo-link{display:inline-block;margin-top:7px;font-size:12px;color:#434343;text-decoration:underline;text-decoration-style:dotted}
-/* Animated original superhero-cartoon accents: bold outlines, flat colors, large eyes */
-#sc .hero-squad{transform-box:fill-box;transform-origin:center;animation:squad-float 3.6s ease-in-out infinite}
-#sc .hero-cape{animation:cape-flutter 1.2s ease-in-out infinite alternate;transform-origin:center}
-#sc .hero-spark{animation:sparkle 1.8s ease-in-out infinite}
-@keyframes squad-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-@keyframes cape-flutter{to{transform:rotate(9deg)}}
-@keyframes sparkle{0%,100%{opacity:.35;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
 @media(max-width:390px){.ledger-two{grid-template-columns:1fr}.ledger-money{grid-template-columns:minmax(0,1fr) 95px}.ledger-head h3{font-size:19px}}
 
 
 /* 總覽中段快速跳轉按鈕 */
 .jump button,.jump button:nth-child(n),.jump button.on,.jump button.on:nth-child(n){background:#434343!important;color:#E6B8AF!important;border-color:#434343!important}
 .jump button:active{background:#434343!important;color:#E6B8AF!important;animation:none!important}
-.hero-float{animation:heroBob 2.8s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}.hero-float2{animation-delay:-.8s}.hero-float3{animation-delay:-1.5s}@keyframes heroBob{from{translate:0 2px}to{translate:0 -5px}}
 </style>
 </head>
 <body>
@@ -224,7 +226,28 @@ button,input{touch-action:manipulation;-webkit-appearance:none;appearance:none}
 <main class="wrap">
 <div id="ov">
 <section class="card hero" id="top">
-<img id="hs" src="images/scene-1.jpg" alt="關西旅遊卡通風景插畫，點擊切換景點" role="button" tabindex="0">
+<div class="scene-stage">
+<img id="hs" src="images/scene-1.jpg" alt="關西旅遊手繪風景插畫，點擊切換景點" role="button" tabindex="0">
+<svg class="scene-decor" viewBox="0 0 1200 675" preserveAspectRatio="none" aria-hidden="true">
+  <g class="scene-cloud scene-cloud-a" fill="none" stroke="#FFFCF6" stroke-width="8" stroke-linecap="round" opacity=".9">
+    <path d="M105 145c-20-22 7-51 34-39 8-34 57-35 69-2 28-12 54 14 43 39"/>
+  </g>
+  <g class="scene-cloud scene-cloud-b" fill="none" stroke="#FFFCF6" stroke-width="6" stroke-linecap="round" opacity=".82">
+    <path d="M850 105c-15-17 5-39 26-30 7-26 43-27 52-2 21-9 41 11 33 30"/>
+  </g>
+  <g class="scene-glints" fill="#FFF6C8" stroke="#3E3A39" stroke-width="2">
+    <path d="M980 245v18m-9-9h18"/><path d="M285 305v14m-7-7h14"/>
+    <circle cx="1035" cy="185" r="4"/><circle cx="190" cy="225" r="3"/>
+  </g>
+  <g class="scene-water" fill="none" stroke="#DDF4F5" stroke-width="5" stroke-linecap="round" opacity=".9">
+    <path d="M710 565q22-10 44 0t44 0"/><path d="M820 605q18-8 36 0t36 0"/>
+    <path d="M940 545q16-7 32 0t32 0"/>
+  </g>
+  <g class="scene-leaf" fill="#B9DAA5" stroke="#3E3A39" stroke-width="2">
+    <path d="M75 470q-22-30 4-43 22 24-4 43Z"/><path d="M104 485q-4-34 27-34 3 29-27 34Z"/>
+  </g>
+</svg>
+</div>
 <div class="tx">
 <p class="cap" id="cap"></p>
 <h1>WMG 2027 關西之旅</h1>
