@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>WMG 2027 關西之旅</title>
-<meta name="claude:search" content="日系繪本風的關西旅遊行程網站，涵蓋京都、嵐山、近江八幡、天橋立、和歌山、大阪與姬路，2027 年 5 月 14 日至 26 日共 13 天。可切換每日時間軸、查看航班與住宿，並管理個人待辦清單。首頁景點以細緻彩色點陣風格呈現，天氣動畫依日本關西當地即時天氣與日夜切換。">
+<meta name="claude:search" content="日系繪本風的關西旅遊行程網站，涵蓋京都、嵐山、近江八幡、天橋立、和歌山、大阪與姬路，2027 年 5 月 14 日至 26 日共 13 天。可切換每日時間軸、查看航班與住宿，並管理個人待辦清單。首頁景點以日系清新風景插圖呈現。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
@@ -112,7 +112,7 @@ footer{text-align:center;font-size:12px;margin-top:6px}
 .tags span{background:#CFE2F3;color:#000;border-width:2px}
 .cap{display:inline-block;margin:0 0 8px;font-size:12px;background:var(--yellow);border:3px solid var(--ink);border-radius:999px;padding:0 12px}
 .jump{grid-template-columns:repeat(5,1fr);gap:6px}
-.jump button:nth-child(n){background:#666666;color:#fff;font-size:16px;font-weight:600}
+.jump button:nth-child(n){background:#666666;color:#fff;font-size:14px;font-weight:400}
 .jump button.on:nth-child(n){background:#45818E}
 #sc{transform-box:fill-box;transform-origin:50% 100%}
 .pp{animation:pop .5s}
@@ -204,7 +204,7 @@ button,input{touch-action:manipulation;-webkit-appearance:none;appearance:none}
 
 
 /* 總覽中段快速跳轉按鈕 */
-.jump button,.jump button:nth-child(n),.jump button.on,.jump button.on:nth-child(n){background:#434343!important;color:#E6B8AF!important;border-color:#434343!important}
+.jump button,.jump button:nth-child(n),.jump button.on,.jump button.on:nth-child(n){background:#434343!important;color:#E6B8AF!important;border-color:#434343!important;font-size:14px!important;font-weight:400!important}
 .jump button:active{background:#434343!important;color:#E6B8AF!important;animation:none!important}
 .hero-float{animation:heroBob 2.8s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}.hero-float2{animation-delay:-.8s}.hero-float3{animation-delay:-1.5s}@keyframes heroBob{from{translate:0 2px}to{translate:0 -5px}}
 
@@ -228,15 +228,27 @@ button,input{touch-action:manipulation;-webkit-appearance:none;appearance:none}
 .cd{display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;margin:8px auto 0;width:max-content;max-width:100%;background:#F6C7C7;border:0;border-radius:999px;padding:5px 18px;color:#4A4746;animation:none;line-height:1.2}
 .cd b{font-size:23px;font-weight:700;line-height:1.2;color:#4A4746}
 .cd span{display:inline;font-size:13px;margin:0;color:#4A4746}
-.weather-info{position:absolute;top:12px;left:12px;z-index:3;max-width:calc(100% - 24px);padding:6px 12px;border:1px solid rgba(255,255,255,.55);border-radius:999px;background:rgba(255,255,255,.62);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);color:#34434A;font-size:13px;line-height:1.35;box-shadow:0 2px 10px rgba(40,60,70,.08);pointer-events:none}
-.weather-info b{font-weight:700;margin-right:4px}
 .cd{animation:countdownFloat 3.4s ease-in-out infinite, countdownGlow 4.8s ease-in-out infinite}
 @keyframes countdownFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 @keyframes countdownGlow{0%,100%{box-shadow:0 2px 8px rgba(210,130,130,.08)}50%{box-shadow:0 5px 15px rgba(210,130,130,.2)}}
 .ledger-delete{display:grid;place-items:center;line-height:1;padding:0;text-align:center}
 .timeline-arrow:focus-visible,.date-node:focus-visible,.ledger-delete:focus-visible{outline:2px solid #45818E;outline-offset:2px}
-@media(max-width:390px){.topnav{gap:5px;padding-left:8px;padding-right:8px}.topnav>.chip{min-width:52px;padding:4px 9px;font-size:14px}.date-node{min-width:53px;font-size:13px}.date-connector{width:13px}.timeline-arrow{width:19px;height:27px;font-size:18px}.weather-info{top:8px;left:8px;font-size:12px;padding:5px 9px}.ledger-money{grid-template-columns:minmax(0,1fr) 100px}}
+@media(max-width:390px){.topnav{gap:5px;padding-left:8px;padding-right:8px}.topnav>.chip{min-width:52px;padding:4px 9px;font-size:14px}.date-node{min-width:53px;font-size:13px}.date-connector{width:13px}.timeline-arrow{width:19px;height:27px;font-size:18px}.ledger-money{grid-template-columns:minmax(0,1fr) 100px}}
 @media(prefers-reduced-motion:reduce){.cd{animation:none!important;transition:none!important}}
+
+/* 手機優先：置頂分隔線、日期列與記帳欄位避免擠壓 */
+.timeline-wrap{border-left:2px solid #D3D3D3;padding-left:8px;}
+.topnav{gap:7px;}
+.ledger-field input,.ledger-field select{box-sizing:border-box;max-width:100%;min-width:0;width:100%;border-radius:16px;}
+.ledger-field input[type="date"]{display:block;min-width:0;width:100%;max-width:100%;padding-right:8px;font-size:16px;}
+.ledger-money{grid-template-columns:minmax(0,1fr) 118px;}
+@media(max-width:600px){
+  .ledger-two{grid-template-columns:minmax(0,1fr);gap:11px;}
+  .ledger-money{grid-template-columns:minmax(0,1fr);gap:8px;}
+  .ledger-money select{width:100%;min-width:0;}
+  .ledger-field input[type="date"]{width:100%;}
+  .timeline-wrap{padding-left:6px;gap:2px;}
+}
 </style>
 </head>
 <body>
@@ -245,7 +257,7 @@ button,input{touch-action:manipulation;-webkit-appearance:none;appearance:none}
 <symbol id="home" viewBox="0 0 32 28"><path d="M3 14 16 3l13 11h-4v12H7V14Z" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2" stroke-linejoin="round"/><rect x="13" y="17" width="6" height="9" fill="#F2A497" stroke="#3E3A39" stroke-width="2"/></symbol>
 </svg>
 
-<nav aria-label="總覽、記帳與旅程日期">
+<nav aria-label="首頁、記帳與日期時間軸">
 <div class="topnav">
   <button class="chip overview-chip" data-i="o" aria-pressed="true">首頁</button>
   <button class="chip ledger-chip" data-i="b" aria-pressed="false">記帳</button>
@@ -260,7 +272,6 @@ button,input{touch-action:manipulation;-webkit-appearance:none;appearance:none}
 <div id="ov">
 <section class="card hero" id="top">
 <img id="hs" src="images/scene-1.jpg" alt="關西旅遊景點實景照片，依日期切換" role="button" tabindex="0">
-<div class="weather-info" id="weatherInfo" aria-live="polite"><b>日本關西</b>天氣載入中…</div>
 <div class="tx">
 <p class="cap" id="cap"></p>
 <h1>WMG 2027 關西之旅</h1>
@@ -336,8 +347,10 @@ $("dv").innerHTML=h}
 if(top)scrollTo({top:0,behavior:rm()?"auto":"smooth"})}
 // Navigation click delegation: overview, ledger, daily tabs and overview jump links.
 document.addEventListener("click",function(e){
- var tab=e.target.closest("[data-i]");
+ var tab=e.target.closest(".chip[data-i]");
  if(tab){var v=tab.dataset.i;if(v==="o"||v==="b")show(v,true);return;}
+ var dayCard=e.target.closest(".ovr[data-i]");
+ if(dayCard){var day=Number(dayCard.dataset.i);if(Number.isInteger(day)&&day>=0&&day<D.length){activeDay=day;show(day,true);setSc(DS[day],true);refreshTimeline();scrollDayToStart(day);}return;}
  var jump=e.target.closest("[data-j]");
  if(jump){var target=$(jump.dataset.j);if(target)target.scrollIntoView({behavior:rm()?"auto":"smooth",block:"start"});}
 });
@@ -359,12 +372,12 @@ var hi=0,SC=[
 {n:"姬路城",u:"images/scene-8.jpg"},
 {n:"回程・關西機場",u:"images/scene-9.jpg"}
 ],DS=[0,0,1,2,3,4,4,4,4,5,6,7,8];
-function setSc(i,today){hi=i;$("hs").src=SC[i].u;$("hs").alt=SC[i].n+"手繪風景插圖";$("cap").textContent=(today?"今日景點｜":"")+safe(SC[i].n);if(typeof loadKansaiWeather==="function")loadKansaiWeather()}
+function setSc(i,today){hi=i;$("hs").src=SC[i].u;$("hs").alt=SC[i].n+"手繪風景插圖";$("cap").textContent=(today?"今日景點｜":"")+safe(SC[i].n)}
 // 日期時間軸：選取日期後自動將該日期滑到第一項，並限制滑動範圍不露白。
 var tripDates=D.map(function(x){return x.d}),activeDay=0;
 function currentTripDay(){var now=new Date(),start=new Date("2027-05-14T00:00:00+08:00"),end=new Date("2027-05-27T00:00:00+08:00");if(now<start)return 0;if(now>=end)return 12;return Math.max(0,Math.min(12,Math.floor((now-start)/86400000)))}
 function scrollDayToStart(i,behavior){var sc=$("timelineScroll"),node=$("timelineTrack").querySelector('[data-day="'+i+'"]');if(!node)return;var max=Math.max(0,sc.scrollWidth-sc.clientWidth),left=Math.min(max,Math.max(0,node.offsetLeft));sc.scrollTo({left:left,behavior:rm()?"auto":(behavior||"smooth")});}
-function buildTimeline(){var track=$("timelineTrack"),today=currentTripDay();activeDay=(typeof cur==="number"?cur:today);track.innerHTML="";D.forEach(function(x,i){var b=document.createElement("button");b.className="date-node";b.type="button";b.dataset.day=i;b.textContent=x.d;b.setAttribute("aria-label",x.d+" 行程日期");if(i<today)b.classList.add("past");if(i===activeDay)b.classList.add("current");b.onclick=function(){activeDay=i;show(i,false);setSc(DS[i],true);refreshTimeline();scrollDayToStart(i)};track.appendChild(b);if(i<D.length-1){var c=document.createElement("span");c.className="date-connector"+(i<today?" past":"");c.textContent="";track.appendChild(c)}});requestAnimationFrame(function(){scrollDayToStart(activeDay,"auto");updateTimelineArrows()});}
+function buildTimeline(){var track=$("timelineTrack"),today=currentTripDay();activeDay=(typeof cur==="number"?cur:today);track.innerHTML="";D.forEach(function(x,i){var b=document.createElement("button");b.className="date-node";b.type="button";b.dataset.day=i;b.textContent=x.d;b.setAttribute("aria-label",x.d+" 行程日期");if(i<today)b.classList.add("past");if(i===activeDay)b.classList.add("current");b.onclick=function(){activeDay=i;show(i,true);setSc(DS[i],true);refreshTimeline();scrollDayToStart(i)};track.appendChild(b);if(i<D.length-1){var c=document.createElement("span");c.className="date-connector"+(i<today?" past":"");c.textContent="";track.appendChild(c)}});requestAnimationFrame(function(){scrollDayToStart(activeDay,"auto");updateTimelineArrows()});}
 function refreshTimeline(){var today=currentTripDay();document.querySelectorAll(".date-node").forEach(function(b){var i=Number(b.dataset.day);b.classList.toggle("past",i<today);b.classList.toggle("current",i===activeDay)});document.querySelectorAll(".date-connector").forEach(function(c,i){c.classList.toggle("past",i<today)});updateTimelineArrows();}
 function updateTimelineArrows(){var sc=$("timelineScroll"),max=Math.max(0,sc.scrollWidth-sc.clientWidth);$("datePrev").style.visibility=sc.scrollLeft<=1?"hidden":"visible";$("dateNext").style.visibility=sc.scrollLeft>=max-1?"hidden":"visible";}
 $("datePrev").onclick=function(){$("timelineScroll").scrollBy({left:-150,behavior:rm()?"auto":"smooth"})};$("dateNext").onclick=function(){$("timelineScroll").scrollBy({left:150,behavior:rm()?"auto":"smooth"})};
@@ -400,11 +413,11 @@ function fmtDate(s){if(!s)return"";var a=s.split("-");return a.length===3?a[1]+"
 function money(n){return Number(n||0).toLocaleString("zh-TW",{maximumFractionDigits:2})}
 function renderLedger(){
 var today=todayISO();
-var cats=["早餐","午餐","晚餐","飲料","購物","門票","其他"];
+var cats=["早餐","午餐","晚餐","飲料","交通","機票","住宿","購物","門票","其他"];
 var html='<section class="card"><div class="ledger-head"><h3>我的旅費記帳</h3><span class="ledger-local">僅保存在此瀏覽器</span></div><form id="ledgerForm" class="ledger-form">'+
 '<div class="ledger-two"><div class="ledger-field"><label for="ledgerDate">日期</label><input id="ledgerDate" name="date" type="date" value="'+today+'" required></div><div class="ledger-field"><label for="ledgerCategory">項目</label><select id="ledgerCategory" name="category">'+cats.map(function(c){return'<option>'+c+'</option>'}).join("")+'</select></div></div>'+
 '<div class="ledger-field"><label for="ledgerAmount">金額</label><div class="ledger-money"><input id="ledgerAmount" name="amount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="輸入金額" required><select id="ledgerCurrency" name="currency" aria-label="幣別"><option value="JPY">日幣 JPY</option><option value="TWD">台幣 TWD</option></select></div></div>'+
-'<div class="ledger-field"><label for="ledgerDetail">細項</label><input id="ledgerDetail" name="detail" type="text" maxlength="100" placeholder="例如：便利商店早餐、清水寺門票"></div>'+
+'<div class="ledger-field"><label for="ledgerDetail">明細</label><input id="ledgerDetail" name="detail" type="text" maxlength="100" placeholder="例如：便利商店早餐、清水寺門票"></div>'+
 '<button class="ledger-submit" type="submit">＋ 新增一筆紀錄</button></form>'+
 '<div class="ledger-summary"><div class="ledger-total"><small>日幣合計</small><b>¥ <span id="totalJPY">0</span></b></div><div class="ledger-total"><small>台幣合計</small><b>NT$ <span id="totalTWD">0</span></b></div></div>'+
 '<hr class="sep"><div class="ledger-head"><h3>記帳明細</h3><span class="note">共 '+LED.length+' 筆</span></div><div id="ledgerEntries" class="ledger-list">';
@@ -418,11 +431,7 @@ $("ledgerForm").addEventListener("submit",function(e){e.preventDefault();var f=e
 $("ledgerEntries").addEventListener("click",function(e){var b=e.target.closest("[data-ledger-delete]");if(!b)return;var id=Number(b.dataset.ledgerDelete);LED=LED.filter(function(x){return Number(x.id)!==id});saveLedger();renderLedger()});
 }
 setSc(typeof cur==="number"?DS[cur]:DS[currentTripDay()],true);rt();show(cur,false);refreshTimeline();
-// 日本關西天氣：依目前選取日期所屬區域取用 Open-Meteo 即時天氣與日本當地日夜資訊。
-var weatherPlaces=[{lat:35.0116,lon:135.7681},{lat:35.0116,lon:135.7681},{lat:35.0116,lon:135.7681},{lat:35.1284,lon:136.0986},{lat:35.5769,lon:135.1907},{lat:34.2300,lon:135.1700},{lat:34.2300,lon:135.1700},{lat:34.2300,lon:135.1700},{lat:34.2300,lon:135.1700},{lat:34.6937,lon:135.5023},{lat:34.6937,lon:135.5023},{lat:34.8151,lon:134.6853},{lat:34.4347,lon:135.2440}];
-function applyWeather(w){var code=Number(w.weather_code),night=Number(w.is_day)===0,desc=({0:"晴天",1:"大致晴朗",2:"多雲時晴",3:"陰天",45:"有霧",48:"霧氣",51:"毛毛雨",53:"小雨",55:"細雨",61:"小雨",63:"中雨",65:"大雨",80:"陣雨",81:"較強陣雨",82:"強陣雨",95:"雷雨",96:"雷雨伴冰雹",99:"強雷雨"})[code]||"天氣變化中",temp=(w.temperature_2m!==undefined&&w.temperature_2m!==null)?("・"+Math.round(Number(w.temperature_2m))+"°C"):"",phase=night?"夜晚":"白天",el=$("weatherInfo");if(el)el.innerHTML="<b>日本關西</b>"+safe(desc)+"・"+phase+safe(temp);}
-function loadKansaiWeather(){var day=(typeof cur==="number"?cur:currentTripDay()),p=weatherPlaces[Math.max(0,Math.min(12,day))],url="https://api.open-meteo.com/v1/forecast?latitude="+p.lat+"&longitude="+p.lon+"&current=weather_code,is_day,temperature_2m&timezone=Asia%2FTokyo";fetch(url,{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("weather");return r.json()}).then(function(j){if(j.current)applyWeather(j.current)}).catch(function(){var h=Number(new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Tokyo",hour:"2-digit",hourCycle:"h23"}).format(new Date()));applyWeather({weather_code:0,is_day:h>=6&&h<18?1:0})});}
-loadKansaiWeather();setInterval(loadKansaiWeather,30*60*1000);
+
 
 </script>
 </body>
