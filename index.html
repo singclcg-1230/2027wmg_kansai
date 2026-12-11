@@ -208,6 +208,7 @@ button,input{touch-action:manipulation;-webkit-appearance:none;appearance:none}
 /* 總覽中段快速跳轉按鈕 */
 .jump button,.jump button:nth-child(n),.jump button.on,.jump button.on:nth-child(n){background:#434343!important;color:#E6B8AF!important;border-color:#434343!important}
 .jump button:active{background:#434343!important;color:#E6B8AF!important;animation:none!important}
+.hero-float{animation:heroBob 2.8s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}.hero-float2{animation-delay:-.8s}.hero-float3{animation-delay:-1.5s}@keyframes heroBob{from{translate:0 2px}to{translate:0 -5px}}
 </style>
 </head>
 <body>
@@ -304,6 +305,14 @@ x.s.forEach(function(s,k){var a=nm(s),q=s[3]||(SK.test(a)?"":a.replace(/／/g," 
 h+='</div>'+(x.c=="yellow"?'<p class="note">比賽行程依賽程安排，確定後可再補上。</p>':'')+'<hr class="sep"><p class="lb">'+(v==12?"今日退房":"今晚住宿")+'</p>'+hot(H[LD[v]])+(NT[v]?'<p class="note">'+NT[v]+'</p>':'')+'</section>';
 $("dv").innerHTML=h}
 if(top)scrollTo({top:0,behavior:rm()?"auto":"smooth"})}
+// Navigation click delegation: overview, ledger, daily tabs and overview jump links.
+document.addEventListener("click",function(e){
+ var tab=e.target.closest("[data-i]");
+ if(tab){var v=tab.dataset.i;if(v==="o"||v==="b")show(v,true);else if(/^\d+$/.test(v))show(Number(v),true);return;}
+ var jump=e.target.closest("[data-j]");
+ if(jump){var target=$(jump.dataset.j);if(target)target.scrollIntoView({behavior:rm()?"auto":"smooth",block:"start"});}
+});
+
 // countdown
 (function(){var now=new Date(),st=new Date("2027-05-14T00:00:00+08:00"),en=new Date("2027-05-27T00:00:00+08:00"),el=$("cd");
 if(now<st){el.innerHTML="<span>距離出發還有</span><b>"+Math.ceil((st-now)/864e5)+" 天</b>"}
@@ -325,7 +334,13 @@ var SC=[
 {n:"姬路城",s:HL+pines([36],170)+pines([326],170)+ca(150,1.1)+ca(290,.5)},
 {n:"回程・關西機場",s:'<rect x="-4" y="160" width="368" height="30" fill="#A8D3E6"/><path d="M30 176h30M240 178h40" fill="none"/><rect x="40" y="148" width="90" height="14" fill="#FFFCF6"/><rect x="60" y="136" width="50" height="12" fill="#F6D27A"/><g class="bb"><use href="#plane" x="150" y="36" width="170" height="120"/></g>'}
  ],DS=[0,0,1,2,3,4,4,4,4,5,6,7,8];
-var HEROART='<g class="hero-squad" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"><g transform="translate(260 132)"><path class="hero-cape" d="M-9 22Q-34 42-25 53Q-8 47 2 30Z" fill="#F2A497"/><path d="M-15 12Q-12 35 0 38Q12 35 15 12Z" fill="#F2A497"/><circle cy="-2" r="22" fill="#FFE0C8"/><path d="M-21-7Q-20-29 0-26Q22-24 22-6L13-15L5-22L-8-13Z" fill="#E8A84A"/><ellipse cx="-8" cy="0" rx="5" ry="7" fill="#fff"/><ellipse cx="8" cy="0" rx="5" ry="7" fill="#fff"/><circle cx="-7" cy="1" r="2.5" fill="#3E3A39" stroke="none"/><circle cx="9" cy="1" r="2.5" fill="#3E3A39" stroke="none"/><path d="M-4 11Q0 14 4 11" fill="none" stroke-width="2"/><path d="M-10 19L-17 30M10 19L17 30" fill="none" stroke-width="3"/></g><g transform="translate(302 145) scale(.78)"><path class="hero-cape" d="M-9 22Q-34 42-25 53Q-8 47 2 30Z" fill="#A8D3E6"/><path d="M-15 12Q-12 35 0 38Q12 35 15 12Z" fill="#A8D3E6"/><circle cy="-2" r="22" fill="#FFE0C8"/><path d="M-22-8Q-22-29 0-26Q22-24 22-6L13-15L5-22L-8-13Z" fill="#3E3A39"/><ellipse cx="-8" cy="0" rx="5" ry="7" fill="#fff"/><ellipse cx="8" cy="0" rx="5" ry="7" fill="#fff"/><circle cx="-7" cy="1" r="2.5" fill="#3E3A39" stroke="none"/><circle cx="9" cy="1" r="2.5" fill="#3E3A39" stroke="none"/><path d="M-4 11Q0 14 4 11" fill="none" stroke-width="2"/><path d="M-10 19L-17 30M10 19L17 30" fill="none" stroke-width="3"/></g><g transform="translate(338 150) scale(.62)"><path class="hero-cape" d="M-9 22Q-34 42-25 53Q-8 47 2 30Z" fill="#B9DAA5"/><path d="M-15 12Q-12 35 0 38Q12 35 15 12Z" fill="#B9DAA5"/><circle cy="-2" r="22" fill="#FFE0C8"/><path d="M-21-7Q-20-29 0-26Q22-24 22-6L13-15L5-22L-8-13Z" fill="#B76E9D"/><ellipse cx="-8" cy="0" rx="5" ry="7" fill="#fff"/><ellipse cx="8" cy="0" rx="5" ry="7" fill="#fff"/><circle cx="-7" cy="1" r="2.5" fill="#3E3A39" stroke="none"/><circle cx="9" cy="1" r="2.5" fill="#3E3A39" stroke="none"/><path d="M-4 11Q0 14 4 11" fill="none" stroke-width="2"/><path d="M-10 19L-17 30M10 19L17 30" fill="none" stroke-width="3"/></g><path class="hero-spark" d="M238 92l4 9 9 4-9 4-4 9-4-9-9-4 9-4Z" fill="#F6D27A"/><path class="hero-spark" d="M328 96l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z" fill="#F6D27A"/></g>';
+var HEROART='<g class="hero-squad" stroke="#242020" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">'+
+// Three original super-powered cartoon girls: oversized heads, huge eyes, tiny bodies and flat bright colors.
+'<g class="hero-float" transform="translate(238 142)"><path d="M-10 18Q-17 29-13 33M10 18Q17 29 13 33" fill="none" stroke-width="3"/><path d="M-12 3Q-12 18 0 20Q12 18 12 3Z" fill="#F2A497"/><path d="M-12 7L-20 13M12 7L20 13" fill="none"/><circle cy="-15" r="23" fill="#FFE0C8"/><path d="M-22-20Q-24-42 0-40Q23-38 22-17L13-26L0-29L-12-24Z" fill="#E6A33D"/><path d="M-7-37Q-19-48-22-38Q-23-29-12-27Z" fill="#E6A33D"/><ellipse cx="-8" cy="-14" rx="7" ry="10" fill="#fff"/><ellipse cx="8" cy="-14" rx="7" ry="10" fill="#fff"/><circle cx="-6" cy="-13" r="3.8" fill="#242020" stroke="none"/><circle cx="10" cy="-13" r="3.8" fill="#242020" stroke="none"/><path d="M-3-1Q0 2 3-1" fill="none" stroke-width="1.8"/></g>'+
+'<g class="hero-float hero-float2" transform="translate(291 151) scale(.88)"><path d="M-10 18Q-17 29-13 33M10 18Q17 29 13 33" fill="none" stroke-width="3"/><path d="M-12 3Q-12 18 0 20Q12 18 12 3Z" fill="#A8D3E6"/><path d="M-12 7L-20 13M12 7L20 13" fill="none"/><circle cy="-15" r="23" fill="#FFE0C8"/><path d="M-22-16Q-26-41 0-40Q26-41 22-16Q16-26 0-29Q-15-26-22-16Z" fill="#F3D34A"/><circle cx="-22" cy="-26" r="8" fill="#F3D34A"/><circle cx="22" cy="-26" r="8" fill="#F3D34A"/><ellipse cx="-8" cy="-14" rx="7" ry="10" fill="#fff"/><ellipse cx="8" cy="-14" rx="7" ry="10" fill="#fff"/><circle cx="-6" cy="-13" r="3.8" fill="#242020" stroke="none"/><circle cx="10" cy="-13" r="3.8" fill="#242020" stroke="none"/><path d="M-3-1Q0 2 3-1" fill="none" stroke-width="1.8"/></g>'+
+'<g class="hero-float hero-float3" transform="translate(340 158) scale(.76)"><path d="M-10 18Q-17 29-13 33M10 18Q17 29 13 33" fill="none" stroke-width="3"/><path d="M-12 3Q-12 18 0 20Q12 18 12 3Z" fill="#B9DAA5"/><path d="M-12 7L-20 13M12 7L20 13" fill="none"/><circle cy="-15" r="23" fill="#FFE0C8"/><path d="M-23-12Q-27-42 0-40Q27-42 23-12L15-25L0-29L-15-25Z" fill="#292626"/><ellipse cx="-8" cy="-14" rx="7" ry="10" fill="#fff"/><ellipse cx="8" cy="-14" rx="7" ry="10" fill="#fff"/><circle cx="-6" cy="-13" r="3.8" fill="#242020" stroke="none"/><circle cx="10" cy="-13" r="3.8" fill="#242020" stroke="none"/><path d="M-3-1Q0 2 3-1" fill="none" stroke-width="1.8"/></g>'+
+'<path class="hero-spark" d="M205 92l4 9 9 4-9 4-4 9-4-9-9-4 9-4Z" fill="#F6D27A"/><path class="hero-spark" d="M326 91l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z" fill="#F6D27A"/></g>';
+
 function setSc(i,today){hi=i;var g=$("sc");g.classList.remove("pp");void g.getBoundingClientRect();g.innerHTML=SC[i].s+HEROART;g.classList.add("pp");$("cap").textContent=(today?"今日景點｜":"")+safe(SC[i].n)+"・點圖換景點"}
 $("hs").addEventListener("click",function(){setSc((hi+1)%SC.length,false)});
 $("hs").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();setSc((hi+1)%SC.length,false)}});
