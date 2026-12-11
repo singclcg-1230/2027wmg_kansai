@@ -23,7 +23,9 @@ nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--
 .wrap{max-width:520px;margin:0 auto;padding:16px 14px 40px}
 .card{background:var(--paper);border:3px solid var(--ink);border-radius:28px;padding:16px;margin:0 0 18px;overflow:hidden}
 .hero{padding:0}
-.hero svg{display:block;width:100%;height:auto;border-bottom:3px solid var(--ink)}
+.hero #hs{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;height:auto;border-bottom:3px solid var(--ink);cursor:pointer;transform:scale(1.035);animation:scene-flight 3.2s ease-in-out infinite alternate;will-change:transform}
+@keyframes scene-flight{from{transform:translateX(-8px) scale(1.035)}to{transform:translateX(8px) scale(1.035)}}
+@media(prefers-reduced-motion:reduce){.hero #hs{animation:none;transform:none;will-change:auto}}
 .hero .tx{padding:16px 18px 20px;text-align:center}
 h1{margin:0;font-size:32px;line-height:1.25;font-weight:400}
 .sub{margin:6px 0 14px;font-size:14px}
@@ -222,15 +224,7 @@ button,input{touch-action:manipulation;-webkit-appearance:none;appearance:none}
 <main class="wrap">
 <div id="ov">
 <section class="card hero" id="top">
-<svg id="hs" viewBox="0 0 360 220" role="button" tabindex="0" aria-label="飛天小女警風格原創景點插圖，點一下切換景點" style="cursor:pointer">
-<rect width="360" height="220" fill="#A8D3E6"/>
-<g class="sn"><circle cx="292" cy="52" r="26" fill="#F6D27A" stroke="#3E3A39" stroke-width="3"/></g>
-<g class="cl" transform="translate(24 28)"><path d="M6 26a10 10 0 0 1 4-19 14 14 0 0 1 26-3 12 12 0 0 1 20 10 8 8 0 0 1-2 12Z" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/></g>
-<g class="cl cl2" transform="translate(170 14)"><path d="M6 22a9 9 0 0 1 3-17 12 12 0 0 1 22-2 10 10 0 0 1 17 9 7 7 0 0 1-2 10Z" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/></g>
-<g id="sc" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"></g>
-<rect x="-4" y="184" width="368" height="40" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3"/>
-<path d="M0 198H360M0 208H360" stroke="#3E3A39" stroke-width="2" stroke-dasharray="8 6"/>
-</svg>
+<img id="hs" src="images/scene-1.jpg" alt="關西旅遊卡通風景插畫，點擊切換景點" role="button" tabindex="0">
 <div class="tx">
 <p class="cap" id="cap"></p>
 <h1>WMG 2027 關西之旅</h1>
@@ -319,29 +313,10 @@ if(now<st){el.innerHTML="<span>距離出發還有</span><b>"+Math.ceil((st-now)/
 else if(now<en){var n=Math.min(12,Math.floor((now-st)/864e5));el.innerHTML="<span>旅程進行中</span><b>Day "+(n+1)+"</b>";cur=n}
 else el.innerHTML="<span>旅程結束</span><b>辛苦了！</b>"})();
 // hero scenes
-var hi=0,HL='<path d="M0 150Q60 100 130 140T270 128T360 146V190H0Z" fill="#B9DAA5"/>';
-var CA='<g transform="translate(180 184) scale(1)"><path d="M-62 0-52-26H52L62 0Z" fill="#FFFCF6"/><rect x="-40" y="-52" width="80" height="26" fill="#FFFCF6"/><path d="M-56-50Q-40-54-34-66H34Q40-54 56-50Z" fill="#3E3A39"/><rect x="-28" y="-86" width="56" height="22" fill="#FFFCF6"/><path d="M-42-84Q-30-88-26-98H26Q30-88 42-84Z" fill="#3E3A39"/><rect x="-16" y="-116" width="32" height="18" fill="#FFFCF6"/><path d="M-30-114Q-20-118-16-128H16Q20-118 30-114Z" fill="#3E3A39"/><path d="M0-128v-9"/><path d="M-24-44h8v10h-8zM16-44h8v10h-8z" fill="#F6D27A"/></g>';
-function ca(x,s){return CA.replace("translate(180 184) scale(1)","translate("+x+" 184) scale("+s+")")}
-function pines(a,y){return a.map(function(x){return'<path d="M'+x+' '+y+'v-14" fill="none"/><circle cx="'+x+'" cy="'+(y-20)+'" r="9" fill="#B9DAA5"/>'}).join("")}
-var SC=[
-{n:"京都・東山",s:HL+'<rect x="92" y="138" width="36" height="34" fill="#FFFCF6"/><rect x="104" y="150" width="12" height="22" fill="#F6D27A"/><path d="M110 112 142 138H78Z" fill="#F2A497"/><rect x="96" y="108" width="28" height="18" fill="#FFFCF6"/><path d="M110 82 138 106H82Z" fill="#F2A497"/><rect x="99" y="78" width="22" height="14" fill="#FFFCF6"/><path d="M110 58 132 78H88Z" fill="#F2A497"/><path d="M110 40v18"/><rect x="234" y="124" width="8" height="52" fill="#F2A497"/><rect x="268" y="124" width="8" height="52" fill="#F2A497"/><rect x="224" y="114" width="62" height="10" rx="4" fill="#F2A497"/><rect x="232" y="132" width="46" height="6" fill="#F2A497"/><g class="tr"><g transform="translate(0 158)"><rect width="112" height="28" rx="12" fill="#FFFCF6"/><rect y="17" width="112" height="6" fill="#F2A497"/><rect x="10" y="5" width="16" height="10" rx="3" fill="#A8D3E6"/><rect x="32" y="5" width="16" height="10" rx="3" fill="#A8D3E6"/><rect x="54" y="5" width="16" height="10" rx="3" fill="#A8D3E6"/><rect x="82" y="5" width="20" height="10" rx="4" fill="#F6D27A"/><circle cx="24" cy="29" r="4.5" fill="#FFFCF6"/><circle cx="88" cy="29" r="4.5" fill="#FFFCF6"/></g></g>'},
-{n:"嵐山・渡月橋與竹林",s:'<path d="M0 140Q80 84 170 128T360 116V190H0Z" fill="#B9DAA5"/><rect x="-4" y="152" width="368" height="36" fill="#A8D3E6"/><path d="M30 174h30M240 178h36" fill="none"/><rect x="50" y="146" width="260" height="10" rx="4" fill="#F6D27A"/><path d="M80 156v26M140 156v26M200 156v26M260 156v26" fill="none"/><g fill="#B9DAA5"><rect x="12" y="28" width="14" height="158" rx="6"/><rect x="34" y="52" width="12" height="134" rx="6"/><rect x="332" y="38" width="14" height="148" rx="6"/></g><path d="M12 80h14M12 130h14M34 104h12M34 152h12M332 90h14M332 140h14" fill="none"/>'},
-{n:"近江八幡・八幡堀",s:'<path d="M0 120Q90 80 180 112T360 100V190H0Z" fill="#B9DAA5"/><rect x="30" y="112" width="84" height="44" fill="#FFFCF6"/><path d="M20 114 72 86 124 114Z" fill="#3E3A39"/><rect x="48" y="126" width="14" height="20" fill="#F6D27A"/><rect x="80" y="126" width="14" height="20" fill="#F6D27A"/><rect x="134" y="124" width="64" height="32" fill="#FFFCF6"/><path d="M126 126 166 104 206 126Z" fill="#3E3A39"/><path d="M300 156V100" fill="none"/><circle cx="300" cy="92" r="26" fill="#B9DAA5"/><path d="M280 100v34M292 106v40M308 106v38M320 100v30" fill="none"/><rect x="-4" y="154" width="368" height="34" fill="#A8D3E6"/><path d="M20 168h30M160 178h36M290 170h30" fill="none"/><g class="bb"><path d="M120 164h100l-12 16H134Z" fill="#F6D27A"/><path d="M170 164V138" fill="none"/><circle cx="170" cy="132" r="7" fill="#FFFCF6"/></g>'},
-{n:"天橋立",s:'<path d="M0 130Q70 80 150 124T300 110T360 126V160H0Z" fill="#B9DAA5"/><rect x="-4" y="150" width="368" height="36" fill="#A8D3E6"/><path d="M30 174h28M200 178h36M290 168h26" fill="none"/><path d="M-4 150Q180 138 364 150V160Q180 150-4 160Z" fill="#F6D27A"/>'+pines([40,90,140,190,240,290,330],150)+'<g class="bb" fill="none"><path d="M60 50q8-8 16 0q8-8 16 0M110 30q6-6 12 0q6-6 12 0"/></g>'},
-{n:"和歌山城",s:HL+ca(150,.95)+'<path d="M60 184V120" fill="none"/><path d="M60 122h34v22H60z" fill="#F2A497"/><g class="bb"><circle cx="290" cy="162" r="15" fill="#F6D27A"/><path d="M275 162h30M290 147v30" fill="none"/></g>'},
-{n:"大阪・道頓堀",s:'<rect x="-4" y="160" width="368" height="30" fill="#A8D3E6"/><path d="M20 176h30M260 172h40" fill="none"/><rect x="8" y="64" width="92" height="104" fill="#F6D27A"/><rect x="20" y="130" width="14" height="14" fill="#FFFCF6"/><rect x="46" y="130" width="14" height="14" fill="#FFFCF6"/><rect x="72" y="130" width="14" height="14" fill="#FFFCF6"/><ellipse cx="54" cy="96" rx="26" ry="14" fill="#F2A497"/><circle cx="24" cy="82" r="8" fill="#F2A497"/><circle cx="84" cy="82" r="8" fill="#F2A497"/><path d="M38 106l-10 10M48 109l-6 12M60 109l6 12M70 106l10 10" fill="none"/><circle cx="46" cy="92" r="2" fill="#3E3A39"/><circle cx="62" cy="92" r="2" fill="#3E3A39"/><rect x="262" y="84" width="92" height="84" fill="#FFFCF6"/><rect x="274" y="96" width="68" height="22" fill="#B9DAA5"/><rect x="274" y="132" width="14" height="14" fill="#A8D3E6"/><rect x="300" y="132" width="14" height="14" fill="#A8D3E6"/><rect x="326" y="132" width="14" height="14" fill="#A8D3E6"/><path d="M96 168Q180 118 266 168Z" fill="#FFFCF6"/><g class="bb" fill="#F2A497"><path d="M30 40Q180 76 330 40" fill="none"/><circle cx="90" cy="58" r="8"/><circle cx="150" cy="66" r="8"/><circle cx="210" cy="66" r="8"/><circle cx="270" cy="58" r="8"/></g>'},
-{n:"箕面・勝尾寺的達摩",s:HL+pines([40,76],170)+pines([300,330],170)+'<g class="rk"><circle cx="180" cy="124" r="52" fill="#F2A497"/><path d="M150 150Q180 178 210 150Z" fill="#F6D27A"/><ellipse cx="180" cy="112" rx="36" ry="28" fill="#FFFCF6"/><circle cx="166" cy="110" r="7" fill="#FFFCF6"/><circle cx="194" cy="110" r="7" fill="#3E3A39"/><path d="M158 98q8-6 16 0M186 98q8-6 16 0M168 126q12 8 24 0" fill="none"/></g>'},
-{n:"姬路城",s:HL+pines([36],170)+pines([326],170)+ca(150,1.1)+ca(290,.5)},
-{n:"回程・關西機場",s:'<rect x="-4" y="160" width="368" height="30" fill="#A8D3E6"/><path d="M30 176h30M240 178h40" fill="none"/><rect x="40" y="148" width="90" height="14" fill="#FFFCF6"/><rect x="60" y="136" width="50" height="12" fill="#F6D27A"/><g class="bb"><use href="#plane" x="150" y="36" width="170" height="120"/></g>'}
- ],DS=[0,0,1,2,3,4,4,4,4,5,6,7,8];
-var HEROART='<g class="hero-squad" stroke="#242020" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">'+
-// Three original super-powered cartoon girls: oversized heads, huge eyes, tiny bodies and flat bright colors.
-'<g class="hero-float" transform="translate(238 142)"><path d="M-10 18Q-17 29-13 33M10 18Q17 29 13 33" fill="none" stroke-width="3"/><path d="M-12 3Q-12 18 0 20Q12 18 12 3Z" fill="#F2A497"/><path d="M-12 7L-20 13M12 7L20 13" fill="none"/><circle cy="-15" r="23" fill="#FFE0C8"/><path d="M-22-20Q-24-42 0-40Q23-38 22-17L13-26L0-29L-12-24Z" fill="#E6A33D"/><path d="M-7-37Q-19-48-22-38Q-23-29-12-27Z" fill="#E6A33D"/><ellipse cx="-8" cy="-14" rx="7" ry="10" fill="#fff"/><ellipse cx="8" cy="-14" rx="7" ry="10" fill="#fff"/><circle cx="-6" cy="-13" r="3.8" fill="#242020" stroke="none"/><circle cx="10" cy="-13" r="3.8" fill="#242020" stroke="none"/><path d="M-3-1Q0 2 3-1" fill="none" stroke-width="1.8"/></g>'+
-'<g class="hero-float hero-float2" transform="translate(291 151) scale(.88)"><path d="M-10 18Q-17 29-13 33M10 18Q17 29 13 33" fill="none" stroke-width="3"/><path d="M-12 3Q-12 18 0 20Q12 18 12 3Z" fill="#A8D3E6"/><path d="M-12 7L-20 13M12 7L20 13" fill="none"/><circle cy="-15" r="23" fill="#FFE0C8"/><path d="M-22-16Q-26-41 0-40Q26-41 22-16Q16-26 0-29Q-15-26-22-16Z" fill="#F3D34A"/><circle cx="-22" cy="-26" r="8" fill="#F3D34A"/><circle cx="22" cy="-26" r="8" fill="#F3D34A"/><ellipse cx="-8" cy="-14" rx="7" ry="10" fill="#fff"/><ellipse cx="8" cy="-14" rx="7" ry="10" fill="#fff"/><circle cx="-6" cy="-13" r="3.8" fill="#242020" stroke="none"/><circle cx="10" cy="-13" r="3.8" fill="#242020" stroke="none"/><path d="M-3-1Q0 2 3-1" fill="none" stroke-width="1.8"/></g>'+
-'<g class="hero-float hero-float3" transform="translate(340 158) scale(.76)"><path d="M-10 18Q-17 29-13 33M10 18Q17 29 13 33" fill="none" stroke-width="3"/><path d="M-12 3Q-12 18 0 20Q12 18 12 3Z" fill="#B9DAA5"/><path d="M-12 7L-20 13M12 7L20 13" fill="none"/><circle cy="-15" r="23" fill="#FFE0C8"/><path d="M-23-12Q-27-42 0-40Q27-42 23-12L15-25L0-29L-15-25Z" fill="#292626"/><ellipse cx="-8" cy="-14" rx="7" ry="10" fill="#fff"/><ellipse cx="8" cy="-14" rx="7" ry="10" fill="#fff"/><circle cx="-6" cy="-13" r="3.8" fill="#242020" stroke="none"/><circle cx="10" cy="-13" r="3.8" fill="#242020" stroke="none"/><path d="M-3-1Q0 2 3-1" fill="none" stroke-width="1.8"/></g>'+
-'<path class="hero-spark" d="M205 92l4 9 9 4-9 4-4 9-4-9-9-4 9-4Z" fill="#F6D27A"/><path class="hero-spark" d="M326 91l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z" fill="#F6D27A"/></g>';
-
-function setSc(i,today){hi=i;var g=$("sc");g.classList.remove("pp");void g.getBoundingClientRect();g.innerHTML=SC[i].s+HEROART;g.classList.add("pp");$("cap").textContent=(today?"今日景點｜":"")+safe(SC[i].n)+"・點圖換景點"}
+var hi=0,SC=[
+{n:"京都・東山"},{n:"嵐山・渡月橋與竹林"},{n:"近江八幡・八幡堀"},{n:"天橋立"},{n:"和歌山城"},{n:"大阪・道頓堀"},{n:"箕面・勝尾寺的達摩"},{n:"姬路城"},{n:"回程・關西機場"}
+],DS=[0,0,1,2,3,4,4,4,4,5,6,7,8];
+function setSc(i,today){hi=i;$("hs").src="images/scene-"+(i+1)+".jpg";$("cap").textContent=(today?"今日景點｜":"")+safe(SC[i].n)+"・點圖換景點"}
 $("hs").addEventListener("click",function(){setSc((hi+1)%SC.length,false)});
 $("hs").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();setSc((hi+1)%SC.length,false)}});
 // personal todo (saved in this browser only)
