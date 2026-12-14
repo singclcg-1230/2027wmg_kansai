@@ -23,9 +23,8 @@ nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--
 .wrap{max-width:520px;margin:0 auto;padding:16px 14px 40px}
 .card{background:var(--paper);border:3px solid var(--ink);border-radius:28px;padding:16px;margin:0 0 18px;overflow:hidden}
 .hero{padding:0}
-.hero #hs{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;height:auto;border-bottom:3px solid var(--ink);cursor:pointer;transform:scale(1.035);animation:scene-flight 3.2s ease-in-out infinite alternate;will-change:transform}
 @keyframes scene-flight{from{transform:translateX(-8px) scale(1.035)}to{transform:translateX(8px) scale(1.035)}}
-@media(prefers-reduced-motion:reduce){.hero #hs{animation:none;transform:none;will-change:auto}}
+
 .hero .tx{padding:16px 18px 20px;text-align:center}
 h1{margin:0;font-size:32px;line-height:1.25;font-weight:400}
 .sub{margin:6px 0 14px;font-size:14px}
@@ -223,7 +222,6 @@ button,input{touch-action:manipulation;-webkit-appearance:none;appearance:none}
 .date-connector{flex:none;width:18px;border-top:2px dashed #999;opacity:.85}
 .date-connector.past{border-color:#c7c7c7}
 .hero{position:relative}
-.hero #hs{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;height:auto;border:0;cursor:pointer;transform:none!important;animation:none!important;will-change:auto;image-rendering:auto;filter:saturate(1.08) contrast(1.035) brightness(1.015)}
 .hero .tx{padding:10px 14px 14px;text-align:center}
 .cd{display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;margin:8px auto 0;width:max-content;max-width:100%;background:#F6C7C7;border:0;border-radius:999px;padding:5px 18px;color:#4A4746;animation:none;line-height:1.2}
 .cd b{font-size:23px;font-weight:700;line-height:1.2;color:#4A4746}
@@ -285,7 +283,6 @@ button,input{touch-action:manipulation;-webkit-appearance:none;appearance:none}
 
 
 /* 首頁橫向像素插畫：16:9，與首頁首圖比例一致 */
-.hero #hs{aspect-ratio:16/9;object-fit:cover;width:100%;height:auto}
 /* 旅費總額置頂，瀏覽明細時仍可查看 */
 .ledger-card{overflow:visible}
 .ledger-summary{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--nh,68px) + 8px);z-index:6;margin:0 0 14px;padding:8px;background:var(--paper);border:2px solid rgba(62,58,57,.18);border-radius:18px;box-shadow:0 3px 8px rgba(62,58,57,.10)}
@@ -305,12 +302,10 @@ button,input{touch-action:manipulation;-webkit-appearance:none;appearance:none}
 @media(max-width:390px){.ledger-field input[type="date"]{padding-left:6px;padding-right:4px;font-size:15px}.ledger-field input[type="date"]::-webkit-calendar-picker-indicator{width:14px;height:14px}}
 
 
-/* 首頁主視覺：滿版 16:9，避免容器留白 */
-.hero{width:100vw!important;max-width:none!important;margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important;padding:0!important;border-left:0!important;border-right:0!important;border-radius:0!important;overflow:hidden}
-.hero #hs{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center center;border:0;border-radius:0;max-width:none}
 .hero .tx{padding:10px 14px 14px;text-align:center}
 
 </style>
+<link rel="stylesheet" href="hero.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -332,7 +327,7 @@ button,input{touch-action:manipulation;-webkit-appearance:none;appearance:none}
 <main class="wrap">
 <div id="ov">
 <section class="card hero" id="top">
-<img id="hs" src="images/01_清水寺.jpg" alt="關西旅遊景點總覽，點擊切換各景點" role="button" tabindex="0">
+<div class="stage" id="stage"><div class="hint" id="hint">‹ 左右滑動切換 ›</div></div>
 <div class="tx">
 <p class="cap" id="cap"></p>
 <h1>WMG 2027 關西之旅</h1>
@@ -369,6 +364,8 @@ button,input{touch-action:manipulation;-webkit-appearance:none;appearance:none}
 <div id="dv" hidden></div>
 </main>
 
+<script>window.HERO_BASE=""</script>
+<script src="hero.js"></script>
 <script>
 var D=[
 {d:"5/14",w:"五",t:"抵達京都",a:"京都",c:"coral",s:[["10:15 起飛","台灣桃園機場","f:JX822"],["14:00 抵達","關西機場 KIX","w"],["入境後","關西機場站 → 京都","t:JR／HARUKAS"],["下午","WAYFARER Kyoto Shijo","t:JR,t:市區交通,w"],["傍晚","四条／河原町／鴨川","w,t:市區交通"]]},
@@ -424,21 +421,8 @@ if(now<st){el.innerHTML="<span>距離出發還有</span><b>"+Math.ceil((st-now)/
 else if(now<en){var n=Math.min(12,Math.floor((now-st)/864e5));el.innerHTML="<span>今天是行程的</span><b>DAY "+(n+1)+"</b>";cur=n}
 else el.innerHTML="<span>旅程已結束</span><b>辛苦了！</b>"})();
 // hero scenes
-var hi=0,SC=[
-{n:"關西",u:"images/00_總景點.jpg"},
-{n:"清水寺",u:"images/01_清水寺.jpg"},
-{n:"金閣寺",u:"images/02_金閣寺.jpg"},
-{n:"近江八幡",u:"images/03_近江八幡.jpg"},
-{n:"天橋立",u:"images/04_天橋立.jpg"},
-{n:"和歌山城",u:"images/05_和歌山城.jpg"},
-{n:"排球比賽",u:"images/06_排球比賽.jpg"},
-{n:"勝尾寺",u:"images/07_勝尾寺.jpg"},
-{n:"道頓堀",u:"images/08_道頓堀.jpg"},
-{n:"姬路城",u:"images/09_姬路城.jpg"},
-{n:"關西機場",u:"images/10_關西機場.jpg"},
-{n:"大鳥神社・透明御守",u:"images/11_大鳥神社透明御守.jpg"}
-],DS=[10,1,1,3,4,5,6,6,6,11,7,9,10];
-function setSc(i,today){hi=i;$("hs").src=SC[i].u;$("hs").alt=SC[i].n+"手繪風景插圖";$("cap").textContent=(today?"今日景點｜":"")+safe(SC[i].n)}
+var hi=0,SC=[{n:"關西"},{n:"清水寺"},{n:"金閣寺"},{n:"近江八幡"},{n:"天橋立"},{n:"和歌山城"},{n:"排球比賽"},{n:"勝尾寺"},{n:"大鳥神社"},{n:"道頓堀"},{n:"姬路城"},{n:"關西機場"}],DS=[11,1,1,3,4,5,6,6,6,8,7,10,11];
+function setSc(i,today){hi=i;if(window.setHero)setHero(i,today)}
 // 日期時間軸：選取日期後自動將該日期滑到第一項，並限制滑動範圍不露白。
 var tripDates=D.map(function(x){return x.d}),activeDay=0;
 function currentTripDay(){var now=new Date(),start=new Date("2027-05-14T00:00:00+08:00"),end=new Date("2027-05-27T00:00:00+08:00");if(now<start)return 0;if(now>=end)return 12;return Math.max(0,Math.min(12,Math.floor((now-start)/86400000)))}
@@ -449,8 +433,6 @@ function updateTimelineArrows(){var sc=$("timelineScroll"),max=Math.max(0,sc.scr
 $("datePrev").onclick=function(){$("timelineScroll").scrollBy({left:-150,behavior:rm()?"auto":"smooth"})};$("dateNext").onclick=function(){$("timelineScroll").scrollBy({left:150,behavior:rm()?"auto":"smooth"})};
 $("timelineScroll").addEventListener("scroll",updateTimelineArrows,{passive:true});
 buildTimeline();addEventListener("resize",function(){scrollDayToStart(activeDay,"auto");updateTimelineArrows()});
-$("hs").addEventListener("click",function(){setSc((hi+1)%SC.length,false)});
-$("hs").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();setSc((hi+1)%SC.length,false)}});
 // personal todo (saved in this browser only)
 var K="kansai27-mytodo2",TD=null;
 try{var r=localStorage.getItem(K);if(r)TD=JSON.parse(r)}catch(e){}

@@ -1,0 +1,11 @@
+/* ===== 首頁圖：左右滑動 + 小動畫（沿用原本的卡片外框，不滿版） ===== */
+.hero .stage{position:relative;aspect-ratio:16/9;overflow:hidden;background:#E9DFCF;border-bottom:3px solid var(--ink);touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;cursor:pointer;outline:none}
+.hero .stage .slide{position:absolute;inset:0;will-change:transform;transform:translate3d(0,0,0)}
+.hero .stage.anim .slide{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.hero .stage .slide img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none;transition:opacity .25s}
+.hero .stage .slide canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .stage .slide.loading img{opacity:0}
+.hero .stage:focus-visible{box-shadow:inset 0 0 0 3px var(--coral)}
+.hero .hint{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);font-size:12px;line-height:1;color:#fff;background:rgba(62,58,57,.62);padding:5px 12px;border-radius:999px;pointer-events:none;white-space:nowrap;transition:opacity .6s}
+.hero .hint.off{opacity:0}
+@media (prefers-reduced-motion:reduce){.hero .stage.anim .slide{transition:none}}
