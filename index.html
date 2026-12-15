@@ -226,7 +226,7 @@ button,input{touch-action:manipulation;-webkit-appearance:none;appearance:none}
 .cd{display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;margin:8px auto 0;width:max-content;max-width:100%;background:#F6C7C7;border:0;border-radius:999px;padding:5px 18px;color:#4A4746;animation:none;line-height:1.2}
 .cd b{font-size:23px;font-weight:700;line-height:1.2;color:#4A4746}
 .cd span{display:inline;font-size:13px;margin:0;color:#4A4746}
-.cd{animation:countdownFloat 3.4s ease-in-out infinite, countdownGlow 4.8s ease-in-out infinite}
+.cd{animation:countdownFloat 2.27s ease-in-out infinite, countdownGlow 4.8s ease-in-out infinite}
 @keyframes countdownFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 @keyframes countdownGlow{0%,100%{box-shadow:0 2px 8px rgba(210,130,130,.08)}50%{box-shadow:0 5px 15px rgba(210,130,130,.2)}}
 .ledger-delete{display:grid;place-items:center;line-height:1;padding:0;text-align:center}
@@ -339,6 +339,21 @@ button,input{touch-action:manipulation;-webkit-appearance:none;appearance:none}
 .sbtns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .sbtn{font:inherit;font-size:14px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);padding:5px 14px;cursor:pointer}
 .sbtn.pri{background:rgba(62,58,57,.10)}
+
+/* 2026-12-16：交通顏色（步行淺棕／計程車黃／JR深藍／巴士綠）、副標 */
+.tags span.w{background:#DDBF94}
+.tags span.x{background:var(--yellow)}
+.tags span.b{background:#A7D18B}
+.tags span.t{background:#CFE2F3}
+.tags span.j{background:#0072BC;color:#fff;border-color:#0B4F86}
+.seg .ico.w{background:#DDBF94}
+.seg .ico.x{background:var(--yellow)}
+.seg .ico.b{background:#A7D18B}
+.seg .ico.t{background:#CFE2F3}
+.seg .ico.j{background:#0072BC;border-color:#0B4F86}
+.seg .ico.f{background:var(--water)}
+.it .sub{display:block;margin:1px 0 2px;font-size:12px;opacity:.7;line-height:1.4}
+.cd b{font-size:21px;font-variant-numeric:tabular-nums;white-space:nowrap}
 </style>
 <link rel="stylesheet" href="hero.css">
 </head>
@@ -382,15 +397,15 @@ button,input{touch-action:manipulation;-webkit-appearance:none;appearance:none}
 <hr class="dl">
 <h2 id="sf">✈️ 航班</h2>
 <section class="card">
-<div class="meta"><span>去程 5/14（五）</span><span>JX822</span></div>
+<div class="meta"><span>去程 05/14（五）</span><span>JX822</span></div>
 <div class="fl"><div class="ap"><b>TPE</b><small>台灣桃園<br>10:15</small></div><div class="line"><svg><use href="#plane"/></svg></div><div class="ap"><b>KIX</b><small>關西機場<br>14:00</small></div></div>
 <hr class="sep">
-<div class="meta"><span>回程 5/26（三）</span><span>JX823</span></div>
+<div class="meta"><span>回程 05/26（三）</span><span>JX823</span></div>
 <div class="fl"><div class="ap"><b>KIX</b><small>關西機場<br>15:10</small></div><div class="line"><svg><use href="#plane"/></svg></div><div class="ap"><b>TPE</b><small>台灣桃園<br>17:05</small></div></div>
 </section>
 <hr class="dl">
 <h2 id="s2">🏐 賽程</h2>
-<section class="card"><p style="margin:0">和歌山比賽日：5/20（四）〜 5/22（六）。<br>詳細賽程之後再更新。</p></section>
+<section class="card"><p style="margin:0">和歌山比賽日：05/20（四）〜 05/22（六）。<br>詳細賽程之後再更新。</p></section>
 <hr class="dl">
 <h2 id="s3">🏨 住宿</h2>
 <section class="card" id="stayc"></section>
@@ -408,39 +423,41 @@ button,input{touch-action:manipulation;-webkit-appearance:none;appearance:none}
 <script src="hero.js"></script>
 <script>
 var D=[
-{d:"5/14",w:"五",t:"抵達京都",a:"京都",c:"coral",s:[["10:15 起飛","台灣桃園機場","f:JX822"],["14:00 抵達","關西機場 KIX","w"],["入境後","關西機場站 → 京都","t:JR／HARUKAS"],["下午","WAYFARER Kyoto Shijo","t:JR,t:市區交通,w"],["傍晚","四条／河原町／鴨川","w,t:市區交通"]]},
-{d:"5/15",w:"六",t:"東山散步＋金閣寺",a:"京都",c:"coral",s:[["8:30","清水寺","x"],["10:00","八坂庚申堂","w"],["10:30","二年坂／三年坂","w"],["12:00","午餐／休息","w,t:市區交通"],["14:00","金閣寺","x"],["17:00","八坂神社／花見小路","t:市區交通,w"]]},
-{d:"5/16",w:"日",t:"嵐山一日",a:"京都・嵐山",c:"coral",s:[["9:00","京都站 → 嵯峨嵐山站","t:JR 嵯峨野線"],["9:30","渡月橋","w"],["10:00","嵐山竹林小徑","w"],["11:00","天龍寺","w"],["12:30","嵐山老街／午餐","w"],["下午","嵯峨野湯","w"],["16:00 左右","嵯峨嵐山站 → 京都站","t:JR 嵯峨野線"]]},
-{d:"5/17",w:"一",t:"近江八幡小旅行",a:"滋賀・近江八幡",c:"green",s:[["9:00","京都站 → 近江八幡站","t:JR 琵琶湖線／東海道本線"],["10:00","八幡堀","b:當地巴士,x,w"],["11:00","日牟禮八幡宮","w"],["11:45","白雲館／舊八幡郵便局周邊","w"],["12:30","近江八幡市區","w"],["14:00","La Collina 近江八幡","b:當地巴士,x"],["16:00","近江八幡站 → 京都站","t:JR"],["傍晚","京都住宿","w,t:市區交通"],["晚上","京都",""]]},
-{d:"5/18",w:"二",t:"天橋立",a:"京都北部・天橋立",c:"green",s:[["08:38 發車","京都站 → 天橋立站","t:JR 特急「はしだて1号」"],["10:38 抵達","天橋立站／天橋立沙洲","w,o:自行車"],["·","智恩寺／文殊周邊","w"],["·","天橋立 View Land","w,o:景區交通"],["搭車返回","迴旋橋／天橋立沙洲 → 京都","t:JR 特急「はしだて10号」","天橋立 迴旋橋"]]},
-{d:"5/19",w:"三",t:"前往和歌山",a:"京都 → 和歌山",c:"water",s:[["8:00","WAYFARER Kyoto Shijo → 京都站","w,t:市區交通,t:JR"],["·","京都 → 和歌山","t:JR（依正式班次選擇）"],["下午／晚上","APA Hotel Wakayama","w,t:市區交通"],["·","比賽地點場勘","x"]]},
-{d:"5/20",w:"四",t:"比賽日",a:"和歌山",c:"yellow",s:[["依賽程","和歌山","o:依比賽場地安排"]]},
-{d:"5/21",w:"五",t:"比賽日",a:"和歌山",c:"yellow",s:[["依賽程","和歌山","o:依比賽場地安排"]]},
-{d:"5/22",w:"六",t:"比賽日",a:"和歌山",c:"yellow",s:[["依賽程","和歌山","o:依比賽場地安排"]]},
-{d:"5/23",w:"日",t:"前往大阪",a:"和歌山 → 大阪",c:"water",s:[["依賽程／賽後","和歌山 → 大鳥神社","t:JR,t:市區交通","大鳥神社 大阪"],["·","大鳥神社 → 日本橋","","大阪 日本橋"]]},
-{d:"5/24",w:"一",t:"勝尾寺＋心齋橋",a:"大阪・箕面",c:"coral",s:[["8:00","大阪難波 → 箕面萱野／勝尾寺","t:北大阪急行,b:巴士,t:大阪市區交通"],["上午","勝尾寺","w"],["中午","勝尾寺 → 大阪市區","b:巴士,t:北大阪急行／地鐵"],["下午","千日前／道具屋筋／心齋橋","w,t:市區地鐵"],["傍晚至晚上","道頓堀／戎橋","w"]]},
-{d:"5/25",w:"二",t:"姬路城",a:"兵庫・姬路",c:"green",s:[["上午","大阪站／新大阪站 → 姬路站","t:JR 新快速"],["上午至下午","姬路城","w,b:當地巴士"],["下午","姬路市區","w"],["傍晚","姬路站 → 大阪難波","t:JR"]]},
-{d:"5/26",w:"三",t:"回家囉",a:"大阪 → 桃園",c:"water",s:[["依航班","大阪難波 → 關西機場 KIX","t:JR／南海電鐵（依住宿與航班）"],["15:10 起飛","關西機場 KIX","f:JX823"],["17:05 抵達","台灣桃園機場",""]]}
+{d:"05/14",w:"五",t:"抵達京都",a:"京都",c:"coral",s:[["10:15 起飛","台灣桃園機場","f:JX822"],["14:00 抵達","關西機場 KIX",""],["入境後","關西機場站 → 京都","t:JR 特急 HARUKA"],["下午","飯店 Check-In","","WAYFARER Kyoto Shijo","WAYFARER Kyoto Shijo → 市區散策"],["傍晚","四条／河原町／鴨川",""]]},
+{d:"05/15",w:"六",t:"東山散步＋金閣寺",a:"京都",c:"coral",s:[["08:30","清水寺","x"],["10:00","八坂庚申堂",""],["10:30","二年坂／三年坂",""],["12:00","午餐／休息",""],["14:00","金閣寺","x"],["17:00","八坂神社／花見小路",""]]},
+{d:"05/16",w:"日",t:"嵐山一日",a:"京都・嵐山",c:"coral",s:[["09:00","京都站 → 嵯峨嵐山站","t:JR 嵯峨野線"],["09:30","渡月橋",""],["10:00","嵐山竹林小徑",""],["11:00","天龍寺",""],["12:30","嵐山老街／午餐",""],["下午","嵯峨野湯",""],["16:00 左右","嵯峨嵐山站 → 京都站","t:JR 嵯峨野線"]]},
+{d:"05/17",w:"一",t:"近江八幡小旅行",a:"滋賀・近江八幡",c:"green",s:[["09:00","京都站 → 近江八幡站","t:JR 琵琶湖線／東海道本線"],["10:00","八幡堀","b:近江鐵道巴士,x"],["11:00","日牟禮八幡宮",""],["11:45","白雲館／舊八幡郵便局周邊",""],["12:30","近江八幡市區",""],["14:00","La Collina 近江八幡","b:近江鐵道巴士 長命寺行,x"],["16:00","近江八幡站 → 京都站","t:JR 琵琶湖線／東海道本線"],["傍晚","京都住宿",""],["晚上","京都",""]]},
+{d:"05/18",w:"二",t:"天橋立",a:"京都北部・天橋立",c:"green",s:[["08:38","京都站 → 天橋立站（10:39 抵達）","t:JR 特急「はしだて1号」"],["10:55","天橋立 View Land","o:纜車／吊椅"],["12:30","午餐／天橋立周邊",""],["13:30","智恩寺／文殊周邊",""],["14:30","迴旋橋／天橋立沙洲","o:自行車","天橋立 迴旋橋"],["18:09","天橋立站 → 京都站","t:JR 特急「はしだて8号」","天橋立站","備選：15:51 はしだて6号、19:05 はしだて10号（平日時刻）"]]},
+{d:"05/19",w:"三",t:"前往和歌山",a:"京都 → 和歌山",c:"water",s:[["08:00","WAYFARER Kyoto Shijo → 京都站","t:地下鐵烏丸線","WAYFARER Kyoto Shijo"],["上午","京都站 → 和歌山站","t:JR 新快速／紀州路快速（大阪轉乘）"],["中午","飯店寄放行李","","APA Hotel Wakayama","APA Hotel Wakayama"],["下午","場勘（球館、洗衣店）",""],["晚上","飯店 Check-In","","APA Hotel Wakayama","APA Hotel Wakayama"]]},
+{d:"05/20",w:"四",t:"比賽日",a:"和歌山",c:"yellow",s:[["依賽程","和歌山","o:依比賽場地安排"]]},
+{d:"05/21",w:"五",t:"比賽日",a:"和歌山",c:"yellow",s:[["依賽程","和歌山","o:依比賽場地安排"]]},
+{d:"05/22",w:"六",t:"比賽日",a:"和歌山",c:"yellow",s:[["依賽程","和歌山","o:依比賽場地安排"]]},
+{d:"05/23",w:"日",t:"前往大阪",a:"和歌山 → 大阪",c:"water",s:[["依賽程／賽後","和歌山站 → 鳳站（大鳥神社）","t:JR 紀州路快速／阪和線","大鳥神社 大阪"],["·","大鳥神社","","大鳥神社 大阪"],["·","鳳站 → JR難波站","t:JR 阪和線／大和路線"],["·","日本橋（飯店周邊）","","大阪 日本橋"]]},
+{d:"05/24",w:"一",t:"勝尾寺＋心齋橋",a:"大阪・箕面",c:"coral",s:[["08:00","大阪難波 → 箕面萱野站","t:地鐵御堂筋線,t:北大阪急行"],["上午","勝尾寺","b:阪急巴士 勝尾寺行"],["中午","勝尾寺 → 大阪市區","b:阪急巴士,t:北大阪急行／地鐵"],["下午","千日前／心齋橋",""],["傍晚至晚上","道頓堀／戎橋",""]]},
+{d:"05/25",w:"二",t:"姬路城＋神戶港",a:"兵庫・姬路／神戶",c:"green",s:[["08:30","大阪站 → 姬路站","t:JR 新快速"],["10:00","姬路城",""],["13:00","午餐／姬路市區",""],["14:30","姬路站 → 神戶站（元町）","t:JR 新快速／神戶線"],["16:00","神戶港（美利堅公園）","","神戶港 美利堅公園"],["19:00","神戶 → 大阪難波","t:JR 神戶線／大和路線（環狀線轉乘）"]]},
+{d:"05/26",w:"三",t:"回家囉",a:"大阪 → 桃園",c:"water",s:[["依航班","大阪難波 → 關西機場 KIX","t:JR 大和路線／關空快速（天王寺轉乘）"],["15:10 起飛","關西機場 KIX","f:JX823"],["17:05 抵達","台灣桃園機場",""]]}
 ];
-var L={w:"步行",t:"電車",b:"巴士",x:"計程車",f:"航班",o:""},$=function(i){return document.getElementById(i)},cur="o",SK=/午餐|休息|住宿|比賽地點|^(京都|和歌山)$/,rm=function(){return matchMedia("(prefers-reduced-motion:reduce)").matches};
-var H=[["WAYFARER Kyoto Shijo","京都・四条","5/14 入住 → 5/19 退房","WAYFARER Kyoto Shijo"],["APA Hotel Wakayama","和歌山","5/19 入住 → 5/23 退房","APA Hotel Wakayama"],["Apartment Hotel 11 Nippombashi","大阪・日本橋","5/23 入住 → 5/26 退房","Apartment Hotel 11 Nippombashi"]];
+var L={w:"步行",t:"電車",b:"巴士",x:"計程車",f:"航班",o:""},$=function(i){return document.getElementById(i)},cur="o",SK=/午餐|休息|住宿|比賽地點|場勘|Check|寄放|^(京都|和歌山)$/,rm=function(){return matchMedia("(prefers-reduced-motion:reduce)").matches};
+var H=[["WAYFARER Kyoto Shijo","京都・四条","05/14 入住 → 05/19 退房","WAYFARER Kyoto Shijo"],["APA Hotel Wakayama","和歌山","05/19 入住 → 05/23 退房","APA Hotel Wakayama"],["Apartment Hotel 11 Nippombashi","大阪・日本橋","05/23 入住 → 05/26 退房","Apartment Hotel 11 Nippombashi"]];
 var LD=[0,0,0,0,0,1,1,1,1,2,2,2,2],NT={5:"今早從 WAYFARER Kyoto Shijo 退房。",9:"今早從 APA Hotel Wakayama 退房。",12:"今天退房後前往機場。"};
 function mu(q){return"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q)}
 function nm(s){var n=s[1];if(n.indexOf("→")>-1)n=n.split("→")[1];return n.trim()}
-function tags(s){if(!s)return"";return'<div class="tags">'+s.split(",").map(function(k){var p=k.split(":"),c=p[0],l=p[1]||L[c];return'<span class="'+c+'">'+l+'</span>'}).join("")+"</div>"}
+function tags(s){if(!s)return"";var o=s.split(",").map(function(k){var p=k.split(":"),c=p[0],l=p[1]||L[c];if(!l||(c==="w"&&!p[1])||l==="市區交通")return"";if(c==="t"&&/JR/.test(l))c="j";return'<span class="'+c+'">'+l+'</span>'}).join("");return o?'<div class="tags">'+o+'</div>':""}
 function hot(h){return""}
 var TT={
-0:{0:["f","飛機 約 2 小時 45 分","桃園 → 關西機場"],2:["t","電車 約 80 分","關西機場站 → 京都站"],3:["w","步行 約 10 分","WAYFARER Kyoto Shijo → 四条／河原町／鴨川"]},
+0:{0:["f","飛機 約 2 小時 45 分","桃園 → 關西機場"],2:["j","JR 特急 約 80 分","關西機場站 → 京都站"],3:["w","步行 約 10 分","WAYFARER Kyoto Shijo → 四条／河原町／鴨川"]},
 1:{0:["w","步行 約 10 分","清水寺 → 八坂庚申堂"],1:["w","步行 約 5 分","八坂庚申堂 → 二年坂／三年坂"],3:["x","計程車 約 30 分","東山一帶 → 金閣寺"],4:["x","計程車 約 30 分","金閣寺 → 八坂神社／花見小路"]},
 2:{0:["w","步行 約 15 分","嵯峨嵐山站 → 渡月橋"],1:["w","步行 約 15 分","渡月橋 → 嵐山竹林小徑"],2:["w","步行 約 5 分","嵐山竹林小徑 → 天龍寺"],3:["w","步行 約 5 分","天龍寺 → 嵐山老街"],4:["w","步行 約 10 分","嵐山老街 → 嵯峨野湯"],5:["w","步行 約 5 分","嵯峨野湯 → 嵯峨嵐山站"]},
-3:{0:["b","巴士 約 10 分","近江八幡站 → 八幡堀"],1:["w","步行 約 5 分","八幡堀 → 日牟禮八幡宮"],2:["w","步行 約 5 分","日牟禮八幡宮 → 白雲館"],4:["b","巴士 約 10 分","近江八幡市區 → La Collina"],5:["b","巴士 約 15 分","La Collina → 近江八幡站"],6:["t","電車 約 15 分","京都站 → 京都住宿"]},
-4:{1:["w","步行 約 5 分","天橋立站 → 智恩寺／文殊"],2:["w","步行＋纜車 約 15 分","智恩寺 → 天橋立 View Land"],3:["w","步行＋纜車 約 20 分","天橋立 View Land → 迴旋橋／天橋立沙洲"]},
-10:{3:["w","步行 約 10 分","千日前／道具屋筋／心齋橋 → 道頓堀／戎橋"]},
-11:{0:["w","步行 約 15 分","姬路站 → 姬路城"],1:["w","步行 約 10 分","姬路城 → 姬路市區"],2:["w","步行 約 15 分","姬路市區 → 姬路站"]},
+3:{0:["b","巴士 約 10 分","近江八幡站 → 八幡堀"],1:["w","步行 約 5 分","八幡堀 → 日牟禮八幡宮"],2:["w","步行 約 5 分","日牟禮八幡宮 → 白雲館"],4:["b","巴士 約 10 分","近江八幡站北口 → 北之庄 ラコリーナ前"],5:["b","巴士 約 10 分","La Collina → 近江八幡站"],6:["t","地下鐵 約 5 分","京都站 → 四条站"]},
+4:{0:["w","步行 約 10 分","天橋立站 → View Land 纜車站"],1:["w","纜車下山＋步行 約 20 分","View Land → 午餐"],2:["w","步行 約 5 分","午餐 → 智恩寺"],3:["w","步行 約 5 分","智恩寺 → 迴旋橋"],4:["w","步行 約 15 分","天橋立沙洲 → 天橋立站"]},
+5:{1:["j","JR 約 2 小時","京都站 → 和歌山站"]},
+9:{0:["w","步行 約 10 分","鳳站 → 大鳥神社"],1:["w","步行 約 10 分","大鳥神社 → 鳳站"],2:["w","步行 約 15 分","JR難波站 → 日本橋"]},
+10:{0:["b","巴士 約 20 分","箕面萱野站 → 勝尾寺"],3:["w","步行 約 10 分","千日前／心齋橋 → 道頓堀／戎橋"]},
+11:{0:["w","步行 約 15 分","姬路站 → 姬路城"],1:["w","步行 約 10 分","姬路城 → 姬路市區"],2:["w","步行 約 15 分","姬路市區 → 姬路站"],4:["w","步行 約 10 分","神戶港 → 元町站"]},
 12:{1:["f","飛機 約 2 小時 55 分","關西機場 → 桃園機場"]}};
-var SIC={w:"walk",t:"train",b:"bus",x:"taxi"};
+var SIC={w:"walk",t:"train",j:"train",b:"bus",x:"taxi"};
 function segRow(v,k){var r=TT[v]&&TT[v][k];if(!r)return"";var ic=r[0]==="f"?'<svg data-p="1"><use href="#plane"/></svg>':'<svg><use href="#'+SIC[r[0]]+'"/></svg>';return'<div class="seg" style="--i:'+k+'"><span class="ico '+r[0]+'">'+ic+'</span><b>'+r[1]+'</b><small>'+r[2]+'</small></div>'}
-var OV={0:["出發囉","桃園機場、關西機場、京都市區"],1:["京都","清水寺、八坂庚申堂、金閣寺、八阪神社、花見小路"],2:["嵐山","嵯峨嵐山站、渡月橋、天龍寺、嵯峨野竹林小徑"],3:["近江八幡","八幡堀、日牟禮八幡宮、La Collina近江八幡"],4:["天橋立","天橋立纜車、天橋立 View Land、天橋立沙洲、智恩寺"],5:["和歌山 / 場勘",null],9:["大阪","心齋橋、道頓堀、電器街"],10:["勝尾寺 / 大阪市區","勝尾寺、大阪市區、千日前／道具屋筋／心齋橋、道頓堀"],11:["姬路城 / 最終採購",null],12:["回家囉","關西機場、桃園機場"]};
+var OV={0:["出發囉","桃園機場、關西機場、京都市區"],1:["京都","清水寺、八坂庚申堂、金閣寺、八阪神社、花見小路"],2:["嵐山","嵯峨嵐山站、渡月橋、天龍寺、嵯峨野竹林小徑"],3:["近江八幡","八幡堀、日牟禮八幡宮、La Collina近江八幡"],4:["天橋立","天橋立纜車、天橋立 View Land、天橋立沙洲、智恩寺"],5:["和歌山 / 場勘","待確認比賽場地後場勘"],6:["世壯運","待公布賽程"],7:["世壯運","待公布賽程"],8:["世壯運","待公布賽程"],9:["大阪","心齋橋、道頓堀、電器街"],10:["勝尾寺 / 大阪市區","勝尾寺、大阪市區、千日前／心齋橋、道頓堀"],11:["姬路城 / 神戶港","姬路城、神戶港、大阪難波"],12:["回家囉","關西機場、桃園機場、久違的家"]};
 $("ovplan").innerHTML=D.map(function(x,i){var n=[];x.s.forEach(function(s){var a=nm(s);if(!SK.test(a)&&n.indexOf(a)<0)n.push(a)});if(!n.length)n=[x.t];var o=OV[i],ti=o?o[0]:x.t,sm=o&&o[1]!=null?o[1]:n.join("、");return'<button class="ovr" data-i="'+i+'"><b>Day '+(i+1)+'・'+x.d+'（'+x.w+'）'+ti+'</b>'+(sm?'<small>'+sm+'</small>':'')+'</button>'}).join("");
 
 var SK2="kansai27-stays-v1",SS={ov:{},room:{}},stEd=-1;
@@ -469,7 +486,7 @@ document.querySelectorAll(".chip").forEach(function(b){var on=b.dataset.i===Stri
 var ch=document.querySelector(".chip.on");if(ch)ch.scrollIntoView({inline:"nearest",block:"nearest"});
 if(book){renderLedger();}
 else if(!o){var x=D[v],h='<section class="card"><div class="dh" style="--dc:var(--'+x.c+')"><button class="back-trip" type="button" data-back-trip>返回行程</button><span class="badge">Day '+(v+1)+'</span><h3>'+x.t+'</h3><p>'+x.d+'（'+x.w+'）・'+x.a+'</p></div><div class="tl">';
-x.s.forEach(function(s,k){var a=nm(s),q=s[3]||(SK.test(a)?"":a.replace(/／/g," "));h+='<div class="it" style="--i:'+k+'"><span class="time">'+s[0]+'</span><p class="pl">'+s[1]+(q?PINL(q):'')+'</p>'+tags(s[2])+'</div>'+segRow(v,k)});
+x.s.forEach(function(s,k){var a=nm(s),q=s[3]||(SK.test(a)?"":a.replace(/／/g," "));h+='<div class="it" style="--i:'+k+'"><span class="time">'+s[0]+'</span><p class="pl">'+s[1]+(q?PINL(q):'')+'</p>'+(s[4]?'<small class="sub">'+s[4]+'</small>':'')+tags(s[2])+'</div>'+segRow(v,k)});
 h+='</div>'+(x.c=="yellow"?'<p class="note">比賽行程依賽程安排，確定後可再補上。</p>':'')+'<hr class="sep"><p class="lb">'+(v==12?"今日退房":"今晚住宿")+'</p>'+hotDay(LD[v])+(NT[v]?'<p class="note">'+NT[v]+'</p>':'')+'</section>';
 $("dv").innerHTML=h}
 if(top)scrollTo({top:0,behavior:rm()?"auto":"smooth"})}
@@ -486,12 +503,14 @@ document.addEventListener("click",function(e){
 });
 
 // 倒數：出發當天起改顯示「今天是行程的 DAY _」
-(function(){var now=new Date(),st=new Date("2027-05-14T00:00:00+08:00"),en=new Date("2027-05-27T00:00:00+08:00"),el=$("cd");
-if(now<st){el.innerHTML="<span>距離出發還有</span><b>"+Math.ceil((st-now)/864e5)+" 天</b>"}
-else if(now<en){var n=Math.min(12,Math.floor((now-st)/864e5));el.innerHTML="<span>今天是行程的</span><b>DAY "+(n+1)+"</b>";cur=n}
-else el.innerHTML="<span>旅程已結束</span><b>辛苦了！</b>"})();
+(function(){var st=new Date("2027-05-14T00:00:00+08:00"),en=new Date("2027-05-27T00:00:00+08:00"),el=$("cd"),first=true,p2=function(n){return String(n).padStart(2,"0")},p3=function(n){return String(n).padStart(3,"0")};
+function tick(){var now=new Date();
+if(now<st){var s=Math.floor((st-now)/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),c=s%60;el.innerHTML="<span>距離出發還有</span><b>"+p3(d)+"天"+p2(h)+"小時"+p2(m)+"分"+p2(c)+"秒</b>"}
+else if(now<en){var n=Math.min(12,Math.floor((now-st)/864e5));el.innerHTML="<span>今天是行程的</span><b>DAY "+(n+1)+"</b>";if(first)cur=n}
+else el.innerHTML="<span>旅程已結束</span><b>辛苦了！</b>";first=false}
+tick();setInterval(tick,1000)})();
 // hero scenes
-var hi=0,SC=[{n:"關西"},{n:"清水寺"},{n:"金閣寺"},{n:"近江八幡"},{n:"天橋立"},{n:"和歌山城"},{n:"排球比賽"},{n:"勝尾寺"},{n:"大鳥神社"},{n:"道頓堀"},{n:"姬路城"},{n:"關西機場"}],DS=[11,1,1,3,4,5,6,6,6,8,7,10,11];
+var hi=0,SC=[{n:"關西"},{n:"清水寺"},{n:"金閣寺"},{n:"近江八幡"},{n:"天橋立"},{n:"和歌山城"},{n:"排球比賽"},{n:"勝尾寺"},{n:"大鳥神社"},{n:"道頓堀"},{n:"姬路城"},{n:"神戶港"},{n:"關西機場"}],DS=[12,1,1,3,4,5,6,6,6,8,7,10,12];
 function setSc(i,today){hi=i;if(window.setHero)setHero(i,today)}
 // 日期時間軸：選取日期後自動將該日期滑到第一項，並限制滑動範圍不露白。
 var tripDates=D.map(function(x){return x.d}),activeDay=0;
