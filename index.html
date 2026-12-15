@@ -445,14 +445,14 @@ function nm(s){var n=s[1];if(n.indexOf("→")>-1)n=n.split("→")[1];return n.tr
 function tags(s){if(!s)return"";var o=s.split(",").map(function(k){var p=k.split(":"),c=p[0],l=p[1]||L[c];if(!l||(c==="w"&&!p[1])||l==="市區交通")return"";if(c==="t"&&/JR/.test(l))c="j";return'<span class="'+c+'">'+l+'</span>'}).join("");return o?'<div class="tags">'+o+'</div>':""}
 function hot(h){return""}
 var TT={
-0:{0:["f","飛機 約 2 小時 45 分","桃園 → 關西機場"],2:["j","JR 特急 約 80 分","關西機場站 → 京都站"],3:["w","步行 約 10 分","WAYFARER Kyoto Shijo → 四条／河原町／鴨川"]},
-1:{0:["w","步行 約 10 分","清水寺 → 八坂庚申堂"],1:["w","步行 約 5 分","八坂庚申堂 → 二年坂／三年坂"],3:["x","計程車 約 30 分","東山一帶 → 金閣寺"],4:["x","計程車 約 30 分","金閣寺 → 八坂神社／花見小路"]},
+0:{0:["f","飛機 約 2 小時 45 分","桃園 → 關西機場"],2:["j","JR 特急 約 80 分","關西機場站 → 京都站"],3:["w","步行 約 10 分","飯店 → 四条／河原町／鴨川"]},
+1:{0:["w","步行 約 10 分","清水寺 → 八坂庚申堂"],1:["w","步行 約 5 分","八坂庚申堂 → 二年坂／三年坂"],3:["x","計程車 約 30 分","東山一帶 → 金閣寺"],4:["x","計程車 約 30 分","金閣寺 → 八坂神社"]},
 2:{0:["w","步行 約 15 分","嵯峨嵐山站 → 渡月橋"],1:["w","步行 約 15 分","渡月橋 → 嵐山竹林小徑"],2:["w","步行 約 5 分","嵐山竹林小徑 → 天龍寺"],3:["w","步行 約 5 分","天龍寺 → 嵐山老街"],4:["w","步行 約 10 分","嵐山老街 → 嵯峨野湯"],5:["w","步行 約 5 分","嵯峨野湯 → 嵯峨嵐山站"]},
-3:{0:["b","巴士 約 10 分","近江八幡站 → 八幡堀"],1:["w","步行 約 5 分","八幡堀 → 日牟禮八幡宮"],2:["w","步行 約 5 分","日牟禮八幡宮 → 白雲館"],4:["b","巴士 約 10 分","近江八幡站北口 → 北之庄 ラコリーナ前"],5:["b","巴士 約 10 分","La Collina → 近江八幡站"],6:["t","地下鐵 約 5 分","京都站 → 四条站"]},
-4:{0:["w","步行 約 10 分","天橋立站 → View Land 纜車站"],1:["w","纜車下山＋步行 約 20 分","View Land → 午餐"],2:["w","步行 約 5 分","午餐 → 智恩寺"],3:["w","步行 約 5 分","智恩寺 → 迴旋橋"],4:["w","步行 約 15 分","天橋立沙洲 → 天橋立站"]},
+3:{0:["b","巴士 約 10 分","近江八幡站 → 八幡堀"],1:["w","步行 約 5 分","八幡堀 → 日牟禮八幡宮"],2:["w","步行 約 5 分","日牟禮八幡宮 → 白雲館"],4:["b","巴士 約 10 分","八幡站北口 → La Collina"],5:["b","巴士 約 10 分","La Collina → 近江八幡站"],6:["t","地下鐵 約 5 分","京都站 → 四条站"]},
+4:{0:["w","步行 約 10 分","天橋立站 → 纜車站"],1:["w","纜車＋步行 約 20 分","山頂 → 午餐"],2:["w","步行 約 5 分","午餐 → 智恩寺"],3:["w","步行 約 5 分","智恩寺 → 迴旋橋"],4:["w","步行 約 15 分","天橋立沙洲 → 天橋立站"]},
 5:{1:["j","JR 約 2 小時","京都站 → 和歌山站"]},
 9:{0:["w","步行 約 10 分","鳳站 → 大鳥神社"],1:["w","步行 約 10 分","大鳥神社 → 鳳站"],2:["w","步行 約 15 分","JR難波站 → 日本橋"]},
-10:{0:["b","巴士 約 20 分","箕面萱野站 → 勝尾寺"],3:["w","步行 約 10 分","千日前／心齋橋 → 道頓堀／戎橋"]},
+10:{0:["b","巴士 約 20 分","箕面萱野站 → 勝尾寺"],3:["w","步行 約 10 分","心齋橋 → 道頓堀"]},
 11:{0:["w","步行 約 15 分","姬路站 → 姬路城"],1:["w","步行 約 10 分","姬路城 → 姬路市區"],2:["w","步行 約 15 分","姬路市區 → 姬路站"],4:["w","步行 約 10 分","神戶港 → 元町站"]},
 12:{1:["f","飛機 約 2 小時 55 分","關西機場 → 桃園機場"]}};
 var SIC={w:"walk",t:"train",j:"train",b:"bus",x:"taxi"};
@@ -509,6 +509,13 @@ if(now<st){var s=Math.floor((st-now)/1000),d=Math.floor(s/86400),h=Math.floor(s%
 else if(now<en){var n=Math.min(12,Math.floor((now-st)/864e5));el.innerHTML="<span>今天是行程的</span><b>DAY "+(n+1)+"</b>";if(first)cur=n}
 else el.innerHTML="<span>旅程已結束</span><b>辛苦了！</b>";first=false}
 tick();setInterval(tick,15000)})();
+// 每日行程頁：左右滑動切換前一天／後一天
+(function(){var x0=0,y0=0,t0=0,ok=false,dv=$("dv");
+function skip(t){return !!(t.closest&&t.closest("input,textarea,select,.hero,#stage,#timelineScroll,.jump,.tblw,table,[data-noswipe]"))}
+dv.addEventListener("touchstart",function(e){if(typeof cur!=="number"||e.touches.length!==1||skip(e.target)){ok=false;return}var t=e.touches[0];x0=t.clientX;y0=t.clientY;t0=Date.now();ok=true},{passive:true});
+dv.addEventListener("touchend",function(e){if(!ok)return;ok=false;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;
+if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.8||Date.now()-t0>800)return;
+var n=cur+(dx<0?1:-1);if(n<0||n>=D.length)return;activeDay=n;show(n,true);setSc(DS[n],true);refreshTimeline();scrollDayToStart(n);window.scrollTo({top:0,behavior:rm()?"auto":"smooth"})},{passive:true})})();
 // hero scenes
 var hi=0,SC=[{n:"關西"},{n:"清水寺"},{n:"金閣寺"},{n:"近江八幡"},{n:"天橋立"},{n:"和歌山城"},{n:"排球比賽"},{n:"勝尾寺"},{n:"大鳥神社"},{n:"道頓堀"},{n:"姬路城"},{n:"神戶港"},{n:"關西機場"}],DS=[12,1,1,3,4,5,6,6,6,8,7,10,12];
 function setSc(i,today){hi=i;if(window.setHero)setHero(i,today)}
