@@ -54,7 +54,7 @@ h2{display:inline-block;margin:6px 0 12px 4px;font-size:19px;font-weight:400;bac
 .time{display:inline-block;font-size:12px;border:3px solid var(--ink);border-radius:10px;padding:0 8px;background:var(--dc)}
 .pl{margin:2px 0 0;font-size:17px;line-height:1.4}
 .tags span{display:inline-block;font-size:12px;border:3px solid var(--ink);border-radius:999px;padding:0 10px;margin:4px 5px 0 0;line-height:1.5}
-.w{background:var(--green)}.t,.f{background:var(--water)}.b{background:var(--yellow)}.x{background:var(--coral)}.o{background:var(--paper)}
+.w{background:var(--green)}.t,.f{background:var(--water)}.b{background:var(--coral)}.x{background:var(--yellow)}.o{background:var(--paper)}
 .note{font-size:12px;margin:10px 0 0;opacity:.8}
 .todo label{display:flex;align-items:center;gap:12px;padding:8px 0;cursor:pointer;font-size:16px}
 .todo input[type=checkbox]{position:absolute;opacity:0;pointer-events:none}
@@ -304,12 +304,53 @@ button,input{touch-action:manipulation;-webkit-appearance:none;appearance:none}
 
 .hero .tx{padding:10px 14px 14px;text-align:center}
 
+
+/* 記帳頁：頂部固定、只有框內滑動；展開按鈕改半透明灰 */
+.ledger-toggle{background:rgba(62,58,57,.10)}
+.ledger-mode,.ledger-mode body{overflow:hidden}
+.ledger-mode .wrap{padding-bottom:0}
+.ledger-mode .ledger-card{display:flex;flex-direction:column;overflow:hidden;margin-bottom:0;height:calc(100vh - var(--nh,68px) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 30px);height:calc(100dvh - var(--nh,68px) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 30px)}
+.ledger-top{flex:none;padding-bottom:10px;margin-bottom:10px;border-bottom:2px solid rgba(62,58,57,.18);box-shadow:0 4px 8px -4px rgba(62,58,57,.2)}
+.ledger-top .ledger-summary{position:static;margin:0}
+.ledger-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:14px}
+.ledger-mode .ledger-top .ledger-head{margin-bottom:10px}
+
+/* 2026-12-15：map 圖釘、交通時間列、住宿編輯 */
+.tags span.w{background:var(--green)}.tags span.x{background:var(--yellow)}.tags span.b{background:var(--coral)}
+.mp{display:inline-flex;align-items:center;gap:3px}
+.mp svg{width:15px;height:15px;flex:none}
+.hot a.mp{display:inline-flex}
+.seg{display:flex;align-items:center;gap:9px;margin:0 0 14px;animation:pop .55s both;animation-delay:calc(var(--i)*55ms)}
+.seg .ico{flex:none;width:32px;height:32px;border:3px solid var(--ink);border-radius:50%;display:grid;place-items:center}
+.seg .ico svg{width:18px;height:18px}
+.seg .ico svg[data-p]{width:22px;height:16px}
+.seg b{font-weight:400;font-size:15px;white-space:nowrap}
+.seg small{font-size:12px;opacity:.7;min-width:0;overflow-wrap:anywhere;line-height:1.35}
+.hotx{position:relative;align-items:flex-start}
+.hotx .hbd{flex:1;min-width:0}
+.hotx.ed b{padding-right:64px}
+.edit{position:absolute;right:0;top:12px;display:inline-flex;align-items:center;gap:4px;border:2px solid rgba(62,58,57,.28);border-radius:999px;background:rgba(62,58,57,.10);color:rgba(62,58,57,.75);font:inherit;font-size:12px;padding:2px 10px;cursor:pointer}
+.edit svg{width:12px;height:12px}
+.room{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:13px}
+.room input{width:120px;height:34px;font:inherit;font-size:16px;color:var(--ink);border:2px solid var(--ink);border-radius:12px;background:#fff;padding:3px 10px;min-width:0}
+.room .ok{font-size:11px;opacity:0;transition:opacity .3s}.room .ok.on{opacity:.7}
+.fld{display:grid;gap:3px;margin-top:6px;font-size:12px}
+.fld input{height:40px;width:100%;font:inherit;font-size:16px;color:var(--ink);border:2px solid var(--ink);border-radius:12px;background:#fff;padding:3px 10px;min-width:0}
+.sbtns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.sbtn{font:inherit;font-size:14px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);padding:5px 14px;cursor:pointer}
+.sbtn.pri{background:rgba(62,58,57,.10)}
 </style>
 <link rel="stylesheet" href="hero.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="plane" viewBox="0 0 48 34"><g stroke="#3E3A39" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M7 15 3 4Q2.5 2 5 2h5Q12 2 12.5 4L17 15Z" fill="#F2A497"/><rect x="3" y="11" width="42" height="15" rx="7.5" fill="#FFFCF6"/><path d="M20 22 12 32Q11 33.5 13.5 33.5H22Q24 33.5 25 32L31 22Z" fill="#F6D27A"/><circle cx="37" cy="17" r="4" fill="#A8D3E6"/><circle cx="15" cy="18" r="2.2" fill="#A8D3E6"/><circle cx="22" cy="18" r="2.2" fill="#A8D3E6"/><circle cx="40.5" cy="23" r="1.8" fill="#F2A497" stroke="none"/></g></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M12 2.5c-4 0-7 3-7 6.8 0 5 7 12.2 7 12.2s7-7.2 7-12.2c0-3.8-3-6.8-7-6.8Z" fill="#F2A497" stroke="#3E3A39" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.3" r="2.6" fill="#FFFCF6" stroke="#3E3A39" stroke-width="1.8"/></symbol>
+<symbol id="walk" viewBox="0 0 24 24"><g fill="none" stroke="#3E3A39" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4.5" r="2" fill="#3E3A39"/><path d="M13 8.5 11 14l3 2.5 1 4.5M11 14l-3 6M9 10.5l4-2 3 3 2 .5"/></g></symbol>
+<symbol id="train" viewBox="0 0 24 24"><g fill="none" stroke="#3E3A39" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="4" fill="#FFFCF6"/><path d="M5 10.5h14"/><circle cx="9" cy="13.8" r=".8" fill="#3E3A39"/><circle cx="15" cy="13.8" r=".8" fill="#3E3A39"/><path d="m8 21 2-4M16 21l-2-4"/></g></symbol>
+<symbol id="bus" viewBox="0 0 24 24"><g fill="none" stroke="#3E3A39" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="14" rx="3" fill="#FFFCF6"/><path d="M4 11h16"/><circle cx="8" cy="14.5" r=".8" fill="#3E3A39"/><circle cx="16" cy="14.5" r=".8" fill="#3E3A39"/><path d="M7 18v2.5M17 18v2.5"/></g></symbol>
+<symbol id="taxi" viewBox="0 0 24 24"><g fill="none" stroke="#3E3A39" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 15.5v-3l2-4.5h13l2 4.5v3Z" fill="#FFFCF6"/><path d="M10 5.2h4M3.5 12.5h17"/><circle cx="7.5" cy="17.5" r="1.7" fill="#3E3A39"/><circle cx="16.5" cy="17.5" r="1.7" fill="#3E3A39"/></g></symbol>
+<symbol id="pen" viewBox="0 0 24 24"><path d="M4 20l1-5L16.5 3.5l3.5 3.5L8.5 19Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
 <symbol id="home" viewBox="0 0 32 28"><path d="M3 14 16 3l13 11h-4v12H7V14Z" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2" stroke-linejoin="round"/><rect x="13" y="17" width="6" height="9" fill="#F2A497" stroke="#3E3A39" stroke-width="2"/></symbol>
 </svg>
 
@@ -335,7 +376,7 @@ button,input{touch-action:manipulation;-webkit-appearance:none;appearance:none}
 </div>
 </section>
 
-<div class="jump"><button data-j="s1">行程</button><button data-j="sf">航班</button><button data-j="s2">賽程</button><button data-j="s3">住宿資訊</button><button data-j="s4">待辦</button></div>
+<div class="jump"><button data-j="s1">行程</button><button data-j="sf">航班</button><button data-j="s2">賽程</button><button data-j="s3">住宿</button><button data-j="s4">待辦</button></div>
 <h2 id="s1">🗓️ 行程</h2>
 <section class="card" id="ovplan"></section>
 <hr class="dl">
@@ -351,7 +392,7 @@ button,input{touch-action:manipulation;-webkit-appearance:none;appearance:none}
 <h2 id="s2">🏐 賽程</h2>
 <section class="card"><p style="margin:0">和歌山比賽日：5/20（四）〜 5/22（六）。<br>詳細賽程之後再更新。</p></section>
 <hr class="dl">
-<h2 id="s3">🏨 住宿資訊</h2>
+<h2 id="s3">🏨 住宿</h2>
 <section class="card" id="stayc"></section>
 <hr class="dl">
 <h2 id="s4">📝 待辦</h2>
@@ -368,7 +409,7 @@ button,input{touch-action:manipulation;-webkit-appearance:none;appearance:none}
 <script>
 var D=[
 {d:"5/14",w:"五",t:"抵達京都",a:"京都",c:"coral",s:[["10:15 起飛","台灣桃園機場","f:JX822"],["14:00 抵達","關西機場 KIX","w"],["入境後","關西機場站 → 京都","t:JR／HARUKAS"],["下午","WAYFARER Kyoto Shijo","t:JR,t:市區交通,w"],["傍晚","四条／河原町／鴨川","w,t:市區交通"]]},
-{d:"5/15",w:"六",t:"東山散步＋金閣寺",a:"京都",c:"coral",s:[["8:30","清水寺","b:市區巴士,x"],["10:00","八坂庚申堂","w"],["10:30","二年坂／三年坂","w"],["12:00","午餐／休息","w,t:市區交通"],["14:00","金閣寺","x,b:市區巴士"],["17:00","八坂神社／花見小路","t:市區交通,w"]]},
+{d:"5/15",w:"六",t:"東山散步＋金閣寺",a:"京都",c:"coral",s:[["8:30","清水寺","x"],["10:00","八坂庚申堂","w"],["10:30","二年坂／三年坂","w"],["12:00","午餐／休息","w,t:市區交通"],["14:00","金閣寺","x"],["17:00","八坂神社／花見小路","t:市區交通,w"]]},
 {d:"5/16",w:"日",t:"嵐山一日",a:"京都・嵐山",c:"coral",s:[["9:00","京都站 → 嵯峨嵐山站","t:JR 嵯峨野線"],["9:30","渡月橋","w"],["10:00","嵐山竹林小徑","w"],["11:00","天龍寺","w"],["12:30","嵐山老街／午餐","w"],["下午","嵯峨野湯","w"],["16:00 左右","嵯峨嵐山站 → 京都站","t:JR 嵯峨野線"]]},
 {d:"5/17",w:"一",t:"近江八幡小旅行",a:"滋賀・近江八幡",c:"green",s:[["9:00","京都站 → 近江八幡站","t:JR 琵琶湖線／東海道本線"],["10:00","八幡堀","b:當地巴士,x,w"],["11:00","日牟禮八幡宮","w"],["11:45","白雲館／舊八幡郵便局周邊","w"],["12:30","近江八幡市區","w"],["14:00","La Collina 近江八幡","b:當地巴士,x"],["16:00","近江八幡站 → 京都站","t:JR"],["傍晚","京都住宿","w,t:市區交通"],["晚上","京都",""]]},
 {d:"5/18",w:"二",t:"天橋立",a:"京都北部・天橋立",c:"green",s:[["08:38 發車","京都站 → 天橋立站","t:JR 特急「はしだて1号」"],["10:38 抵達","天橋立站／天橋立沙洲","w,o:自行車"],["·","智恩寺／文殊周邊","w"],["·","天橋立 View Land","w,o:景區交通"],["搭車返回","迴旋橋／天橋立沙洲 → 京都","t:JR 特急「はしだて10号」","天橋立 迴旋橋"]]},
@@ -387,19 +428,49 @@ var LD=[0,0,0,0,0,1,1,1,1,2,2,2,2],NT={5:"今早從 WAYFARER Kyoto Shijo 退房�
 function mu(q){return"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q)}
 function nm(s){var n=s[1];if(n.indexOf("→")>-1)n=n.split("→")[1];return n.trim()}
 function tags(s){if(!s)return"";return'<div class="tags">'+s.split(",").map(function(k){var p=k.split(":"),c=p[0],l=p[1]||L[c];return'<span class="'+c+'">'+l+'</span>'}).join("")+"</div>"}
-function hot(h){return'<div class="hot"><svg class="ic"><use href="#home"/></svg><div><b>'+h[0]+'</b><small>'+h[1]+'・'+h[2]+'</small><small><a href="'+mu(h[3])+'" target="_blank" rel="noopener">map</a></small></div></div>'}
-$("ovplan").innerHTML=D.map(function(x,i){var n=[];x.s.forEach(function(s){var a=nm(s);if(!SK.test(a)&&n.indexOf(a)<0)n.push(a)});if(!n.length)n=[x.t];return'<button class="ovr" data-i="'+i+'"><b>Day '+(i+1)+'・'+x.d+'（'+x.w+'）'+x.t+'</b><small>'+n.join("、")+'</small></button>'}).join("");
-$("stayc").innerHTML=H.map(hot).join("")+'<p class="note">入住與退房日期依行程推算，請以訂房憑證為準。</p>';
+function hot(h){return""}
+var TT={
+0:{0:["f","飛機 約 2 小時 45 分","桃園 → 關西機場"],2:["t","電車 約 80 分","關西機場站 → 京都站"],3:["w","步行 約 10 分","WAYFARER Kyoto Shijo → 四条／河原町／鴨川"]},
+1:{0:["w","步行 約 10 分","清水寺 → 八坂庚申堂"],1:["w","步行 約 5 分","八坂庚申堂 → 二年坂／三年坂"],3:["x","計程車 約 30 分","東山一帶 → 金閣寺"],4:["x","計程車 約 30 分","金閣寺 → 八坂神社／花見小路"]},
+2:{0:["w","步行 約 15 分","嵯峨嵐山站 → 渡月橋"],1:["w","步行 約 15 分","渡月橋 → 嵐山竹林小徑"],2:["w","步行 約 5 分","嵐山竹林小徑 → 天龍寺"],3:["w","步行 約 5 分","天龍寺 → 嵐山老街"],4:["w","步行 約 10 分","嵐山老街 → 嵯峨野湯"],5:["w","步行 約 5 分","嵯峨野湯 → 嵯峨嵐山站"]},
+3:{0:["b","巴士 約 10 分","近江八幡站 → 八幡堀"],1:["w","步行 約 5 分","八幡堀 → 日牟禮八幡宮"],2:["w","步行 約 5 分","日牟禮八幡宮 → 白雲館"],4:["b","巴士 約 10 分","近江八幡市區 → La Collina"],5:["b","巴士 約 15 分","La Collina → 近江八幡站"],6:["t","電車 約 15 分","京都站 → 京都住宿"]},
+4:{1:["w","步行 約 5 分","天橋立站 → 智恩寺／文殊"],2:["w","步行＋纜車 約 15 分","智恩寺 → 天橋立 View Land"],3:["w","步行＋纜車 約 20 分","天橋立 View Land → 迴旋橋／天橋立沙洲"]},
+10:{3:["w","步行 約 10 分","千日前／道具屋筋／心齋橋 → 道頓堀／戎橋"]},
+11:{0:["w","步行 約 15 分","姬路站 → 姬路城"],1:["w","步行 約 10 分","姬路城 → 姬路市區"],2:["w","步行 約 15 分","姬路市區 → 姬路站"]},
+12:{1:["f","飛機 約 2 小時 55 分","關西機場 → 桃園機場"]}};
+var SIC={w:"walk",t:"train",b:"bus",x:"taxi"};
+function segRow(v,k){var r=TT[v]&&TT[v][k];if(!r)return"";var ic=r[0]==="f"?'<svg data-p="1"><use href="#plane"/></svg>':'<svg><use href="#'+SIC[r[0]]+'"/></svg>';return'<div class="seg" style="--i:'+k+'"><span class="ico '+r[0]+'">'+ic+'</span><b>'+r[1]+'</b><small>'+r[2]+'</small></div>'}
+var OV={0:["出發囉","桃園機場、關西機場、京都市區"],1:["京都","清水寺、八坂庚申堂、金閣寺、八阪神社、花見小路"],2:["嵐山","嵯峨嵐山站、渡月橋、天龍寺、嵯峨野竹林小徑"],3:["近江八幡","八幡堀、日牟禮八幡宮、La Collina近江八幡"],4:["天橋立","天橋立纜車、天橋立 View Land、天橋立沙洲、智恩寺"],5:["和歌山 / 場勘",null],9:["大阪","心齋橋、道頓堀、電器街"],10:["勝尾寺 / 大阪市區","勝尾寺、大阪市區、千日前／道具屋筋／心齋橋、道頓堀"],11:["姬路城 / 最終採購",null],12:["回家囉","關西機場、桃園機場"]};
+$("ovplan").innerHTML=D.map(function(x,i){var n=[];x.s.forEach(function(s){var a=nm(s);if(!SK.test(a)&&n.indexOf(a)<0)n.push(a)});if(!n.length)n=[x.t];var o=OV[i],ti=o?o[0]:x.t,sm=o&&o[1]!=null?o[1]:n.join("、");return'<button class="ovr" data-i="'+i+'"><b>Day '+(i+1)+'・'+x.d+'（'+x.w+'）'+ti+'</b>'+(sm?'<small>'+sm+'</small>':'')+'</button>'}).join("");
+
+var SK2="kansai27-stays-v1",SS={ov:{},room:{}},stEd=-1;
+try{var sr0=localStorage.getItem(SK2);if(sr0){var sj=JSON.parse(sr0);if(sj&&typeof sj==="object")SS=sj}}catch(e){}
+if(!SS.ov)SS.ov={};if(!SS.room)SS.room={};
+function stSave(){try{localStorage.setItem(SK2,JSON.stringify(SS))}catch(e){}}
+function stEsc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function hv(i){var o=SS.ov[i]||{};return{n:o.n||H[i][0],a:o.a||H[i][1],d:H[i][2],m:o.n||H[i][3],mod:!!SS.ov[i]}}
+var PINL=function(q){return'<a class="mp" href="'+mu(q)+'" target="_blank" rel="noopener"><svg><use href="#pin"/></svg>map</a>'};
+function hotDay(i){var h=hv(i),rm=SS.room[i]?'<small>房號：'+stEsc(SS.room[i])+'</small>':"";return'<div class="hot"><svg class="ic"><use href="#home"/></svg><div><b>'+stEsc(h.n)+'</b><small>'+stEsc(h.a)+'・'+stEsc(h.d)+'</small><small>'+PINL(h.m)+'</small>'+rm+'</div></div>'}
+function drawStays(){
+$("stayc").innerHTML=H.map(function(_,i){var h=hv(i),ic='<svg class="ic"><use href="#home"/></svg>';
+if(stEd===i)return'<div class="hot hotx">'+ic+'<form class="hbd" data-sf="'+i+'"><div class="fld"><label for="sn'+i+'">住宿名稱</label><input id="sn'+i+'" value="'+stEsc(h.n)+'" maxlength="60"></div><div class="fld"><label for="sa'+i+'">地區</label><input id="sa'+i+'" value="'+stEsc(h.a)+'" maxlength="40"></div><div class="sbtns"><button class="sbtn pri" type="submit">儲存</button><button class="sbtn" type="button" data-sc="'+i+'">取消</button><button class="sbtn" type="button" data-sr="'+i+'">還原預設</button></div></form></div>';
+return'<div class="hot hotx ed">'+ic+'<div class="hbd"><b>'+stEsc(h.n)+'</b><small>'+stEsc(h.a)+'・'+stEsc(h.d)+(h.mod?'（已自訂）':'')+'</small><small>'+PINL(h.m)+'</small><div class="room"><label for="rm'+i+'">房號</label><input id="rm'+i+'" data-rm="'+i+'" value="'+stEsc(SS.room[i]||"")+'" placeholder="尚未輸入" maxlength="20"><span class="ok" id="rok'+i+'">已儲存</span></div></div><button class="edit" type="button" data-se="'+i+'" aria-label="編輯'+stEsc(h.n)+'"><svg><use href="#pen"/></svg>編輯</button></div>'}).join("")+'<p class="note">入住與退房日期依行程推算，請以訂房憑證為準。住宿與房號只會保存在你自己的裝置，不會同步給其他旅伴。</p>'}
+$("stayc").addEventListener("click",function(e){var b=e.target.closest("[data-se]");if(b){stEd=+b.dataset.se;drawStays();return}b=e.target.closest("[data-sc]");if(b){stEd=-1;drawStays();return}b=e.target.closest("[data-sr]");if(b){delete SS.ov[b.dataset.sr];stSave();stEd=-1;drawStays()}});
+$("stayc").addEventListener("submit",function(e){e.preventDefault();var i=+e.target.dataset.sf,n=$("sn"+i).value.trim(),a=$("sa"+i).value.trim();if(n===H[i][0]&&(!a||a===H[i][1]))delete SS.ov[i];else SS.ov[i]={n:n||H[i][0],a:a||H[i][1]};stSave();stEd=-1;drawStays()});
+var stT={};
+$("stayc").addEventListener("input",function(e){var t=e.target;if(!t.dataset||t.dataset.rm==null)return;var i=t.dataset.rm;SS.room[i]=t.value;stSave();var ok=$("rok"+i);if(ok){ok.classList.add("on");clearTimeout(stT[i]);stT[i]=setTimeout(function(){ok.classList.remove("on")},1200)}});
+drawStays();
+
 function mh(){var n=document.querySelector("nav"),j=document.querySelector(".jump"),s=document.documentElement.style;s.setProperty("--nh",n.offsetHeight+"px");s.setProperty("--jh",(j.offsetHeight||56)+"px")}
 addEventListener("resize",mh);addEventListener("load",mh);
 function show(v,top){
-cur=v;var o=v==="o",book=v==="b";if(o){setSc(0,false)}if(typeof v==="number"){activeDay=v;setSc(DS[v],true);if(typeof refreshTimeline==="function")refreshTimeline()}$("ov").hidden=!o;$("dv").hidden=o;mh();
+cur=v;var o=v==="o",book=v==="b";if(o){setSc(0,false)}if(typeof v==="number"){activeDay=v;setSc(DS[v],true);if(typeof refreshTimeline==="function")refreshTimeline()}$("ov").hidden=!o;$("dv").hidden=o;mh();document.documentElement.classList.toggle("ledger-mode",book);if(book)window.scrollTo(0,0);
 document.querySelectorAll(".chip").forEach(function(b){var on=b.dataset.i===String(v);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
 var ch=document.querySelector(".chip.on");if(ch)ch.scrollIntoView({inline:"nearest",block:"nearest"});
 if(book){renderLedger();}
 else if(!o){var x=D[v],h='<section class="card"><div class="dh" style="--dc:var(--'+x.c+')"><button class="back-trip" type="button" data-back-trip>返回行程</button><span class="badge">Day '+(v+1)+'</span><h3>'+x.t+'</h3><p>'+x.d+'（'+x.w+'）・'+x.a+'</p></div><div class="tl">';
-x.s.forEach(function(s,k){var a=nm(s),q=s[3]||(SK.test(a)?"":a.replace(/／/g," "));h+='<div class="it" style="--i:'+k+'"><span class="time">'+s[0]+'</span><p class="pl">'+s[1]+(q?'<a class="mp" href="'+mu(q)+'" target="_blank" rel="noopener">map</a>':'')+'</p>'+tags(s[2])+'</div>'});
-h+='</div>'+(x.c=="yellow"?'<p class="note">比賽行程依賽程安排，確定後可再補上。</p>':'')+'<hr class="sep"><p class="lb">'+(v==12?"今日退房":"今晚住宿")+'</p>'+hot(H[LD[v]])+(NT[v]?'<p class="note">'+NT[v]+'</p>':'')+'</section>';
+x.s.forEach(function(s,k){var a=nm(s),q=s[3]||(SK.test(a)?"":a.replace(/／/g," "));h+='<div class="it" style="--i:'+k+'"><span class="time">'+s[0]+'</span><p class="pl">'+s[1]+(q?PINL(q):'')+'</p>'+tags(s[2])+'</div>'+segRow(v,k)});
+h+='</div>'+(x.c=="yellow"?'<p class="note">比賽行程依賽程安排，確定後可再補上。</p>':'')+'<hr class="sep"><p class="lb">'+(v==12?"今日退房":"今晚住宿")+'</p>'+hotDay(LD[v])+(NT[v]?'<p class="note">'+NT[v]+'</p>':'')+'</section>';
 $("dv").innerHTML=h}
 if(top)scrollTo({top:0,behavior:rm()?"auto":"smooth"})}
 // Navigation click delegation: overview, ledger, daily tabs and overview jump links.
@@ -435,8 +506,9 @@ buildTimeline();addEventListener("resize",function(){scrollDayToStart(activeDay,
 // personal todo (saved in this browser only)
 var K="kansai27-mytodo2",TD=null;
 try{var r=localStorage.getItem(K);if(r)TD=JSON.parse(r)}catch(e){}
-if(!Array.isArray(TD))TD=[{t:"兌換日幣",d:0},{t:"購買 eSIM/網卡",d:0},{t:"辦理 Visit Japan Web",d:0},{t:"行李",d:0,open:0,sub:["護照","換洗衣物","球鞋","指定球襪"].map(function(t){return{t:t,d:0}})}];
+if(!Array.isArray(TD))TD=[{t:"兌換日幣",d:0},{t:"購買 eSIM/網卡",d:0},{t:"辦理 Visit Japan Web",d:0},{t:"保險（旅平、旅遊不便）",d:0},{t:"去程報到",d:0},{t:"回程報到",d:0},{t:"行李",d:0,open:0,sub:["護照","換洗衣物","球鞋","指定球襪"].map(function(t){return{t:t,d:0}})}];
 function sv(){try{localStorage.setItem(K,JSON.stringify(TD))}catch(e){}}
+(function(){var MK="kansai27-todo-ins-v1",done=null;try{done=localStorage.getItem(MK)}catch(e){}if(done)return;var need=["保險（旅平、旅遊不便）","去程報到","回程報到"],have=TD.map(function(o){return o.t}),ix=TD.map(function(o){return o.t}).indexOf("行李");if(ix<0)ix=TD.length;need.forEach(function(n){if(have.indexOf(n)<0){TD.splice(ix,0,{t:n,d:0});ix++}});sv();try{localStorage.setItem(MK,"1")}catch(e){}})();
 function E(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function item(o,arr,i){
 var r=E("div","ti"),l=E("label"),c=E("input"),bx=E("span","bx"),tt=E("span","tt",o.t);
@@ -459,12 +531,14 @@ function safe(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){retu
 function fmtDate(s){if(!s)return"";var a=s.split("-");return a.length===3?a[1]+"/"+a[2]:s}
 function money(n){return Number(n||0).toLocaleString("zh-TW",{maximumFractionDigits:2})}
 function renderLedger(){
+var BUDGET_HTML='';
+var oldSc=document.querySelector('.ledger-scroll'),keepSc=oldSc?oldSc.scrollTop:0;
 var today=todayISO();
 var cats=["早餐","午餐","晚餐","飲料","交通","購物","門票","機票","住宿","其他"];
 var sorted=LED.slice().sort(function(a,b){return (b.date||"").localeCompare(a.date||"")||(b.id||0)-(a.id||0)});
 var groups={};sorted.forEach(function(x){var k=x.date||"未設定日期";if(!groups[k])groups[k]=[];groups[k].push(x)});
-var html='<section class="card ledger-card"><div class="ledger-head"><h3>旅費</h3><span class="ledger-local">僅保存在此瀏覽器</span></div>'+
-'<div class="ledger-summary"><div class="ledger-total"><small>日幣合計</small><b>¥ <span id="totalJPY">0</span></b></div><div class="ledger-total"><small>台幣合計</small><b>NT$ <span id="totalTWD">0</span></b></div></div>'+
+var html='<section class="card ledger-card"><div class="ledger-top"><div class="ledger-head"><h3>旅費</h3><span class="ledger-local">僅保存在此瀏覽器</span></div>'+
+'<div class="ledger-summary"><div class="ledger-total"><small>日幣合計</small><b>¥ <span id="totalJPY">0</span></b></div><div class="ledger-total"><small>台幣合計</small><b>NT$ <span id="totalTWD">0</span></b></div></div>'+BUDGET_HTML+'</div><div class="ledger-scroll">'+
 '<button class="ledger-toggle" type="button" id="ledgerFormToggle" aria-expanded="true"><span>新增</span><span class="ledger-sign" id="ledgerFormSign">－</span></button>'+
 '<div class="ledger-panel" id="ledgerFormPanel"><form id="ledgerForm" class="ledger-form">'+
 '<div class="ledger-two"><div class="ledger-field"><label for="ledgerDate">日期</label><input id="ledgerDate" name="date" type="date" value="'+today+'" required></div><div class="ledger-field"><label for="ledgerCategory">項目</label><select id="ledgerCategory" name="category">'+cats.map(function(c){return'<option>'+c+'</option>'}).join("")+'</select></div></div>'+
@@ -474,11 +548,12 @@ var html='<section class="card ledger-card"><div class="ledger-head"><h3>旅費<
 '<hr class="sep"><button class="ledger-toggle" type="button" id="ledgerEntriesToggle" aria-expanded="true"><span>帳簿明細</span><span class="ledger-sign" id="ledgerEntriesSign">－</span></button><div id="ledgerEntriesPanel" class="ledger-panel"><div id="ledgerEntries" class="ledger-list">';
 if(!sorted.length)html+='<div class="ledger-empty">還沒有記錄，新增第一筆旅費吧！</div>';
 else Object.keys(groups).forEach(function(day,index){var dayItems=groups[day],dayJPY=dayItems.filter(function(x){return x.currency!=="TWD"}).reduce(function(a,x){return a+Number(x.amount||0)},0),dayTWD=dayItems.filter(function(x){return x.currency==="TWD"}).reduce(function(a,x){return a+Number(x.amount||0)},0),hasJPY=dayItems.some(function(x){return x.currency!=="TWD"}),hasTWD=dayItems.some(function(x){return x.currency==="TWD"}),dailyTotal=hasJPY&&hasTWD?'<span>¥ '+money(dayJPY)+'</span><span>NT$ '+money(dayTWD)+'</span>':(hasTWD?'NT$ '+money(dayTWD):'¥ '+money(dayJPY));html+='<section class="ledger-day"><button class="ledger-day-toggle" type="button" data-ledger-day="'+safe(day)+'" aria-expanded="true"><b>'+safe(fmtDate(day))+'</b><span class="ledger-day-total">'+dailyTotal+'</span><span class="ledger-sign">－</span></button><div class="ledger-day-body" data-ledger-day-body="'+safe(day)+'">'+dayItems.map(function(x){return'<div class="ledger-entry"><div class="ledger-entry-main"><div class="ledger-entry-top"><span class="ledger-cat">'+safe(x.category)+'</span></div><div class="ledger-detail">'+(safe(x.detail)||'—')+'</div><div class="ledger-amount">'+(x.currency==="TWD"?"NT$ ":"¥ ")+money(x.amount)+'</div></div><button class="ledger-delete" type="button" data-ledger-delete="'+safe(x.id)+'" aria-label="刪除此筆紀錄">×</button></div>'}).join('')+'</div></section>'});
-html+='</div></div><p class="note ledger-footer-note"><span>記錄只會保存在目前裝置與瀏覽器，不會與其他旅伴同步。</span><span>請勿刪除瀏覽器資料，以免遺失記錄。</span></p></section>';
+html+='</div></div><p class="note ledger-footer-note"><span>記錄只會保存在目前裝置與瀏覽器，不會與其他旅伴同步。</span><span>請勿刪除瀏覽器資料，以免遺失記錄。</span></p></div></section>';
 $("dv").innerHTML=html;
 var jpy=LED.filter(function(x){return x.currency==="JPY"}).reduce(function(a,x){return a+Number(x.amount||0)},0),twd=LED.filter(function(x){return x.currency==="TWD"}).reduce(function(a,x){return a+Number(x.amount||0)},0);
 $("totalJPY").textContent=money(jpy);$("totalTWD").textContent=money(twd);
 function bindToggle(buttonId,panelId,signId){$(buttonId).addEventListener("click",function(){var panel=$(panelId),open=panel.hidden;panel.hidden=!open;$(buttonId).setAttribute("aria-expanded",String(open));$(signId).textContent=open?"－":"＋"})}
+var sc=document.querySelector(".ledger-scroll");if(sc)sc.scrollTop=keepSc;
 bindToggle("ledgerFormToggle","ledgerFormPanel","ledgerFormSign");
 bindToggle("ledgerEntriesToggle","ledgerEntriesPanel","ledgerEntriesSign");
 $("ledgerEntries").addEventListener("click",function(e){
