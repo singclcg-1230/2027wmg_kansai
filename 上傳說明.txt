@@ -7,6 +7,4 @@ iPhone 上傳到 GitHub（不需要資料夾）
 5. 等所有檔案上傳完（共 43 個），拉到最下面按 Commit changes。
 6. 等 1～2 分鐘，重新整理網站。
 
-注意：index.html、hero.css、hero.js 會取代舊檔；圖片檔（.webp）直接放在最外層即可。
-舊的 images 資料夾內的檔案不再使用，之後可以刪除。
-折價券共用清單（選用）：若要所有人看到同一批折價券，需在 GitHub 新增 coupons 資料夾與 list.json，手機也可在 GitHub 網頁 Add file > Create new file，檔名輸入 coupons/list.json 即可。
+注意：index.html 會取代舊檔。舊的 images 資料夾內的檔案不再使用，之後可以刪除。

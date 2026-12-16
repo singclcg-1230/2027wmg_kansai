@@ -554,7 +554,7 @@ try{var sr0=localStorage.getItem(SK2);if(sr0){var sj=JSON.parse(sr0);if(sj&&type
 if(!SS.ov)SS.ov={};if(!SS.room)SS.room={};if(!SS.dep)SS.dep={};if(!SS.pl)SS.pl={};if(SS.lug&&!SS.pl.lug)SS.pl.lug=SS.lug;
 function stSave(){try{localStorage.setItem(SK2,JSON.stringify(SS))}catch(e){}}
 function stEsc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-function hv(i){var o=SS.ov[i]||{};return{n:o.n||H[i][0],a:o.a||H[i][1],d:H[i][2],m:o.n||H[i][3],u:o.u||"",ll:o.ll||null,mod:!!SS.ov[i]}}
+function hv(i){var o=SS.ov[i]||{};return{n:o.n||H[i][0],a:o.a||H[i][1],d:H[i][2],m:o.n||H[i][3],u:o.u||"",ll:o.ll||null,addr:o.addr||"",mod:!!SS.ov[i]}}
 var PINL=function(q,u){return'<a class="mp" href="'+stEsc(u||mu(q))+'" target="_blank" rel="noopener"><svg><use href="#pin"/></svg>map</a>'};
 function hotDay(i){var h=hv(i),rm=SS.room[i]?'<small>房號：'+stEsc(SS.room[i])+'</small>':"";return'<div class="hot"><svg class="ic"><use href="#home"/></svg><div><b>'+stEsc(h.n)+'</b><small>'+stEsc(h.a)+'・'+stEsc(h.d)+'</small><small>'+PINL(h.m,h.u)+'</small>'+rm+'</div></div>'}
 
@@ -562,28 +562,34 @@ var DST={"清水寺":[34.9948,135.7850],"京都站":[34.9858,135.7588],"和歌�
 function llOf(u){var m=u.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/)||u.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)||u.match(/[?&](?:q|query|ll|destination)=(-?\d+\.\d+),(-?\d+\.\d+)/);return m?[+m[1],+m[2]]:null}
 function jf(u){var c=new AbortController(),t=setTimeout(function(){c.abort()},9000);return fetch(u,{signal:c.signal}).then(function(r){clearTimeout(t);if(!r.ok)throw new Error("http");return r.json()})}
 function rtMin(kind,a,b){var base=kind==="foot"?"https://routing.openstreetmap.de/routed-foot/route/v1/foot/":"https://routing.openstreetmap.de/routed-car/route/v1/driving/";return jf(base+a[1]+","+a[0]+";"+b[1]+","+b[0]+"?overview=false").then(function(j){if(!j.routes||!j.routes[0])throw new Error("none");return Math.max(1,Math.round(j.routes[0].duration/60))})}
-function geoHotel(n){return jf("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=jp&q="+encodeURIComponent(n)).then(function(j){if(!j||!j[0])throw new Error("geo");return[+j[0].lat,+j[0].lon]})}
+function geoHotel(n){return jf("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=jp"+KB+"&q="+encodeURIComponent(n)).then(function(j){if(!j||!j[0])throw new Error("geo");var l=[+j[0].lat,+j[0].lon];if(!inKS(l))throw new Error("far");return l})}
 function autoDep(i,force){var h=hv(i);stMsg[i]="正在自動估算各天交通…";drawStays();
 var p=h.ll?Promise.resolve(h.ll):geoHotel(h.n);
 p.then(function(ll){if(!SS.ov[i])SS.ov[i]={n:h.n,a:h.a,u:h.u};SS.ov[i].ll=ll;var L=HD[i]||[];
-return Promise.all(L.map(function(q){var d=depDef(q[0],q[1]),dc=DST[d.dest];if(!dc)return null;return Promise.all([rtMin("foot",ll,dc),rtMin("car",ll,dc)]).then(function(r){var w=r[0],c=r[1],o={auto:1,tl:"https://www.google.com/maps/dir/?api=1&origin="+ll[0]+","+ll[1]+"&destination="+dc[0]+","+dc[1]+"&travelmode=transit"};if(w<=15){o.ty="w";o.min=w}else{o.ty="x";o.min=c;if(w<=45)o.alt="步行 約 "+w+" 分"}SS.dep[q[0]+":"+q[1]]=o})}))
+return Promise.all(L.map(function(q){var d=depDef(q[0],q[1]),dc=DST[d.dest];if(!dc)return null;return Promise.all([rtMin("foot",ll,dc),rtMin("car",ll,dc)]).then(function(r){var w=r[0],c=r[1],o={auto:1,tl:"https://www.google.com/maps/dir/?api=1&origin="+(h.addr?encodeURIComponent(h.addr):ll[0]+","+ll[1])+"&destination="+dc[0]+","+dc[1]+"&travelmode=transit"};if(w<=15){o.ty="w";o.min=w}else{o.ty="x";o.min=c;if(w<=45)o.alt="步行 約 "+w+" 分"}SS.dep[q[0]+":"+q[1]]=o})}))
 .then(function(){stSave();stMsg[i]="已依新住宿位置估算各天交通（步行／計程車估算值；地下鐵／JR 僅列交通方式，時間請點「查大眾運輸」）";drawStays()})})
 .catch(function(){stSave();stMsg[i]="無法自動估算（抓不到位置或路線服務沒有回應），各天交通維持原設定；請再按「編輯」重新輸入地址或連結試一次。";drawStays()})}
 
 var stPend={};
 function stNote(i,t){var m=$("sm"+i);if(m)m.textContent=t||""}
 function gmSearch(ll){return"https://www.google.com/maps/search/?api=1&query="+ll[0]+","+ll[1]}
-function stCommit(i,n,u,ll){var o=SS.ov[i]||{},h=hv(i);SS.ov[i]={n:n||h.n,a:o.a||h.a,u:u||"",ll:ll||null};stSave();stEd=-1;stMsg[i]="";drawStays();autoDep(i)}
+var KB="&viewbox=134.2,35.9,136.8,33.7&bounded=1";function inKS(l){return l&&l[0]>33.7&&l[0]<35.9&&l[1]>134.2&&l[1]<136.8}
+function stCommit(i,n,u,ll,addr){var o=SS.ov[i]||{},h=hv(i);if(ll&&!inKS(ll)){stNote(i,"查到的位置不在關西，已略過。請改貼 Google 地圖連結，或換成更完整的地址");return}SS.ov[i]={n:n||h.n,a:o.a||h.a,u:u||"",ll:ll||null,addr:addr||""};stSave();stEd=-1;stMsg[i]="";drawStays();autoDep(i)}
 function addrCands(a){var t=a.replace(/〒?\d{3}-\d{4}/g," ").replace(/日本|Japan/gi," ").replace(/\s+/g," ").trim(),parts=t.split(/[,，、]\s*/).map(function(x){return x.trim()}).filter(Boolean),p2=parts.slice(),c=[t.replace(/[,，、\s]+$/,""),a.trim()];if(p2.length)p2[0]=p2[0].replace(/^[\d\-－ー]+\s+/,"");c.push(p2.join(", "));if(p2.length>2)c.push(p2.slice(0,3).join(", "));if(p2.length>1)c.push(p2[0]+", "+p2[p2.length-1]);if(p2.length)c.push(p2[0]+" Osaka");var seen={};return c.filter(function(x){if(!x||seen[x])return false;seen[x]=1;return true})}
-function geoAddr(a){var jp=/[぀-ヿ一-鿿]/.test(a),seq=jp?jf("https://msearch.gsi.go.jp/address-search/AddressSearch?q="+encodeURIComponent(a.replace(/〒?\d{3}-\d{4}/g," ").replace(/日本/g," ").trim())).then(function(j){if(!j||!j[0])throw 0;return{ll:[j[0].geometry.coordinates[1],j[0].geometry.coordinates[0]],n:""}}):Promise.reject(0);
-addrCands(a).forEach(function(q){seq=seq.catch(function(){return jf("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&accept-language=ja,en&countrycodes=jp&q="+encodeURIComponent(q)).then(function(j){if(!j||!j[0])throw 0;return{ll:[+j[0].lat,+j[0].lon],n:(j[0].name||"").trim()}})})});return seq}
+var JA={"Nanbasennichimae":"難波千日前","Nambasennichimae":"難波千日前","Nipponbashi":"日本橋","Nihonbashi":"日本橋","Namba":"難波","Shijo":"四条","Shimogyo":"下京区","Nakagyo":"中京区","Higashiyama":"東山区","Chuo Ward":"中央区","Naniwa":"浪速区","Kita Ward":"北区","Osaka":"大阪市","Kyoto":"京都市","Wakayama":"和歌山市","Kobe":"神戸市","Sakai":"堺市"};
+function toJa(t){var o=t,hit=0;Object.keys(JA).sort(function(x,y){return y.length-x.length}).forEach(function(k){var r=new RegExp(k,"gi");if(r.test(o)){hit++;o=o.replace(r," "+JA[k]+" ")}});o=o.replace(/\d+(-\d+)*/g," ").replace(/[,，]/g," ").replace(/\s+/g,"");return hit>=2?o:""}
+function nm1(q){return jf("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&accept-language=ja,en&countrycodes=jp"+KB+"&"+q).then(function(j){if(!j||!j[0])throw 0;var l=[+j[0].lat,+j[0].lon];if(!inKS(l))throw 0;return{ll:l,n:(j[0].name||"").trim()}})}
+function geoAddr(a){var jp=/[぀-ヿ一-鿿]/.test(a),zip=(a.match(/(\d{3})-?(\d{4})/)||[]),seq=Promise.reject(0);
+if(zip[1])seq=seq.catch(function(){return nm1("postalcode="+zip[1]+"-"+zip[2])});
+var ja=jp?"":toJa(a.replace(/〒?\d{3}-\d{4}/g," "));if(ja)seq=seq.catch(function(){return nm1("q="+encodeURIComponent(ja))});
+addrCands(a).forEach(function(q){seq=seq.catch(function(){return nm1("q="+encodeURIComponent(q))})});return seq}
 function resolveShort(u){return jf("https://api.allorigins.win/get?url="+encodeURIComponent(u)).then(function(j){var fu=(j.status&&j.status.url)||"",h=j.contents||"",n="",ll=fu?llOf(fu):null;if(fu){var q=fu.match(/\/maps\/place\/([^\/@?#]+)/);if(q){try{n=decodeURIComponent(q[1].replace(/\+/g," "))}catch(e){n=q[1]}}}
 if(!n){var m=h.match(/property="og:title"\s+content="([^"]+)"/)||h.match(/content="([^"]+)"\s+property="og:title"/);if(m)n=m[1].replace(/\s*[·\-–]\s*(Google\s*(Maps|地圖)).*$/i,"").trim()}
 if(!ll){var c=h.match(/center=(-?\d+\.\d+)%2C(-?\d+\.\d+)/)||h.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/);if(c)ll=[+c[1],+c[2]]}
 if(!n&&!ll)throw 0;return{n:n,ll:ll}})}
 function applyLink(i,raw){var r=plParse(raw);if(!r){stNote(i,"這不是連結，請貼上 Google 地圖連結");return}$("sl"+i).value=r.u;var ll=llOf(r.u);if(r.n&&ll){stCommit(i,r.n,r.u,ll);return}
 stNote(i,"解析連結中…");resolveShort(r.u).then(function(x){stCommit(i,x.n||r.n,r.u,x.ll||ll)}).catch(function(){if(r.n){stCommit(i,r.n,r.u,ll);return}stNote(i,"這個短連結解析不了。請改貼地址；或在 Google 地圖按「分享」→「在 Safari 中打開」，從網址列複製完整網址再貼上")})}
-function applyAddr(i,q){q=(q||"").trim();if(!q){stNote(i,"請先貼上地圖連結或地址");return}stNote(i,"查詢地址中…");geoAddr(q).then(function(x){var nm=x.n||q.replace(/,?\s*\d{3}-\d{4}.*$/,"").replace(/日本|Japan/gi,"").trim()||q;stCommit(i,nm,gmSearch(x.ll),x.ll)}).catch(function(){stNote(i,"查不到這個地址。請換成有街區名稱的寫法，或改貼地圖連結")})}
+function applyAddr(i,q){q=(q||"").trim();if(!q){stNote(i,"請先貼上地圖連結或地址");return}stNote(i,"查詢地址中…");geoAddr(q).then(function(x){var nm=x.n||q.replace(/,?\s*\d{3}-\d{4}.*$/,"").replace(/日本|Japan/gi,"").trim()||q;stCommit(i,nm,"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q.replace(/日本$/,"").trim()),x.ll,q.replace(/日本$/,"").trim())}).catch(function(){stNote(i,"查不到這個地址。請換成有街區名稱的寫法，或改貼地圖連結")})}
 function dOpts(c){return Object.keys(DL).map(function(t){return'<option value="'+t+'"'+(t===c?" selected":"")+'>'+DL[t]+"</option>"}).join("")}
 function depForm(i){if(!(HD[i]||[]).length)return"";return'<div class="dep"><p class="note">貼上 Google 地圖連結或地址（二擇一）後，按 Enter 圖示查到資料後會自動更新住宿名稱，並估算各天「飯店出發」的步行／計程車時間；地下鐵與 JR 只顯示交通方式，並附「查大眾運輸」連結。</p></div>'}
 function drawStays(){
