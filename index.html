@@ -387,6 +387,15 @@ button,input{touch-action:manipulation;-webkit-appearance:none;appearance:none}
 .cvlink{font:inherit;font-size:14px;color:#3E3A39;border:2px solid #3E3A39;border-radius:12px;padding:4px 16px;text-decoration:none}.cvlink[hidden]{display:none}
 .cvdel{font:inherit;font-size:14px;border:2px solid #3E3A39;border-radius:12px;background:transparent;color:#3E3A39;padding:4px 16px;cursor:pointer}
 .cvdel.del{background:#B4443A;border-color:#B4443A;color:#fff}
+/* iOS Safari：欄位字級小於 16px 會在點選時自動放大並造成畫面左右位移，統一 16px */
+input,select,textarea,.ledger-field input[type="date"]{font-size:16px!important}
+/* 記帳頁：禁止內容區橫向被拖動（iPhone 上下滑時版面左右位移） */
+.ledger-card .sep{margin-left:0;margin-right:0}
+.ledger-scroll{overflow-x:hidden;overscroll-behavior-x:none;touch-action:pan-y}
+.ledger-card{touch-action:pan-y}
+/* 記帳頁：整頁不可被捲動（含輸入框聚焦時的自動捲動），置頂列才不會位移 */
+.ledger-mode body{overflow:hidden;overflow:clip}
+.ledger-mode nav{top:env(safe-area-inset-top,0px)}
 </style>
 <link rel="stylesheet" href="hero.css">
 </head>
@@ -590,10 +599,13 @@ $("cvx").addEventListener("click",closeD);
 cv.addEventListener("click",function(e){if(e.target===cv)closeD()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!cv.hidden)closeD()});
 cvd.addEventListener("click",function(){if(curId==null)return;if(!cvd.classList.contains("del")){cvd.classList.add("del");cvd.textContent="再按一次刪除";return}var id=curId;del(id).then(function(){closeD();refresh()})})})();
+// 記帳頁：若頁面被輸入框聚焦等行為捲動，立即歸位
+(function(){function rs(){if(!document.documentElement.classList.contains("ledger-mode"))return;if(window.scrollY||document.documentElement.scrollTop||document.body.scrollTop){window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0}var w=document.querySelector(".wrap");if(w&&w.scrollTop)w.scrollTop=0}
+window.addEventListener("scroll",rs,{passive:true});document.addEventListener("scroll",rs,true);document.addEventListener("focusin",function(){setTimeout(rs,50);setTimeout(rs,350)});if(window.visualViewport)visualViewport.addEventListener("scroll",function(){setTimeout(rs,0)})})();
 // 每日行程頁：左右滑動切換前一天／後一天
-(function(){var x0=0,y0=0,t0=0,ok=false,dv=$("dv");
-function skip(t){return !!(t.closest&&t.closest("input,textarea,select,.hero,#stage,#timelineScroll,.jump,.tblw,table,[data-noswipe]"))}
-dv.addEventListener("touchstart",function(e){if(typeof cur!=="number"||e.touches.length!==1||skip(e.target)){ok=false;return}var t=e.touches[0];x0=t.clientX;y0=t.clientY;t0=Date.now();ok=true},{passive:true});
+(function(){var x0=0,y0=0,t0=0,ok=false,dv=document;
+function skip(t){return !!(t.closest&&t.closest("input,textarea,select,.hero,#stage,#timelineScroll,.timeline-wrap,.jump,.tblw,table,[data-noswipe]"))}
+dv.addEventListener("touchstart",function(e){if(typeof cur!=="number"||$("dv").hidden||!$("cv").hidden||e.touches.length!==1||skip(e.target)){ok=false;return}var t=e.touches[0];x0=t.clientX;y0=t.clientY;t0=Date.now();ok=true},{passive:true});
 dv.addEventListener("touchend",function(e){if(!ok)return;ok=false;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;
 if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.8||Date.now()-t0>800)return;
 var n=cur+(dx<0?1:-1);if(n<0||n>=D.length)return;activeDay=n;show(n,true);setSc(DS[n],true);refreshTimeline();scrollDayToStart(n);window.scrollTo({top:0,behavior:rm()?"auto":"smooth"})},{passive:true})})();
