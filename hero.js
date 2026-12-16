@@ -446,6 +446,7 @@ const SCENES = [
 ];
 const ORIG = SCENES.slice();
 for(let i=SCENES.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=SCENES[i]; SCENES[i]=SCENES[j]; SCENES[j]=t; }   // 首圖與滑動順序每次隨機
+{ const k=SCENES.findIndex(x=>x[0]==='00-kansai'); if(k>0){ const t=SCENES[0]; SCENES[0]=SCENES[k]; SCENES[k]=t; } }   // 進站第一張固定是「關西」，之後滑動順序為隨機
 const N = SCENES.length, MW = 1344, MH = 756;
 const stage = document.getElementById('stage'); if(!stage) return;
 const capEl = document.getElementById('cap'), hint = document.getElementById('hint');
