@@ -1,10 +1,17 @@
-iPhone 上傳到 GitHub（不需要資料夾）
+上傳到 GitHub（手機也可以）
 
-1. 用「檔案」App 把 ZIP 解壓縮（點一下 ZIP 即可），會得到一個資料夾，裡面全部是檔案，沒有子資料夾。
-2. 用 Safari 開 github.com，登入後進入 2027wmg_kansai 專案。
-3. 點 Add file > Upload files > choose your files。
-4. 選「瀏覽」，進入解壓縮後的資料夾，右上角點「選擇」，再點「全選」，按「打開」。
-5. 等所有檔案上傳完（共 43 個），拉到最下面按 Commit changes。
-6. 等 1～2 分鐘，重新整理網站。
+1. 解壓縮這個 ZIP，會得到：index.html、hero.css、hero.js、images/hero/ 資料夾（33 個圖檔）。
+2. 到 GitHub 的 2027wmg_kansai 專案，按 Add file > Upload files。
+3. 把解壓縮後的檔案全部拖進去（含 images 資料夾）。index.html 會取代舊檔。
+4. 按 Commit changes，等 1～2 分鐘，網站就會更新。
 
-注意：index.html 會取代舊檔。舊的 images 資料夾內的 .jpg 不再使用，之後可以刪除。
+注意
+- hero.css 和 hero.js 一定要和 index.html 放在同一層（專案最外層）。
+- 舊的 images 裡的 .jpg 圖片已不再使用，可以之後在 GitHub 網頁上刪除，不刪也不影響。
+- 更新後若看到舊畫面，請重新整理或清除瀏覽器快取。
+- 首頁圖換成 12 張新圖，各景點有小動畫，可左右滑動切換。開啟「減少動態效果」或省流量模式時，動畫與預先載入會自動關閉。
+
+【折價券】
+首頁「折價券」可在手機上選圖，只需選一次，之後存在該手機瀏覽器內（不會上傳、不會同步）。
+若想讓所有同行者都看到同一批折價券：在網站資料夾新增 coupons 資料夾，放入圖片，
+並新增 coupons/list.json，內容例如：[{"t":"藥妝","f":"drug.jpg"},{"t":"餐廳","f":"food.jpg"}]
