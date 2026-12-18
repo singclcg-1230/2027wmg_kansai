@@ -442,7 +442,7 @@ const BASE = (window.HERO_BASE!=null ? window.HERO_BASE : 'images/hero/');
 const SCENES = [
   ['00-kansai','關西'],['01-kiyomizu','清水寺'],['02-kinkakuji','金閣寺'],['03-omihachiman','近江八幡'],
   ['04-amanohashidate','天橋立'],['05-wakayama-castle','和歌山城'],['06-volleyball','排球比賽'],['07-katsuoji','勝尾寺'],
-  ['08-ootori','大鳥神社'],['09-dotonbori','道頓堀'],['10-himeji','姬路城'],['12-kobe','神戶港'],['11-kix-airport','關西機場']
+  ['08-ootori','大鳥大社'],['09-dotonbori','道頓堀'],['10-himeji','姬路城'],['12-kobe','神戶港'],['11-kix-airport','關西機場']
 ];
 const ORIG = SCENES.slice();
 for(let i=SCENES.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=SCENES[i]; SCENES[i]=SCENES[j]; SCENES[j]=t; }   // 首圖與滑動順序每次隨機
