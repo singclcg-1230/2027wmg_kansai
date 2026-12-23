@@ -203,6 +203,12 @@ button,input{touch-action:manipulation;-webkit-appearance:none;appearance:none}
 @media(max-width:390px){.ledger-two{grid-template-columns:1fr}.ledger-money{grid-template-columns:minmax(0,1fr) 95px}.ledger-head h3{font-size:19px}}
 
 
+/* 底部固定跳轉列：每個頁面都顯示 */
+.jump{position:fixed;top:auto;left:50%;right:auto;bottom:0;transform:translateX(-50%);width:100%;max-width:560px;box-sizing:border-box;z-index:9;margin:0;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));border-bottom:0;border-top:3px solid var(--ink);background:var(--paper)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + var(--nh,68px) + 8px)}
+.wrap{padding-bottom:calc(var(--jh,64px) + 24px)}
+html.ledger-mode .ledger-card{height:calc(100vh - var(--nh,68px) - var(--jh,64px) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 30px);height:calc(100dvh - var(--nh,68px) - var(--jh,64px) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 30px)}
+.jp{animation:pop .55s both;animation-delay:calc(var(--d,0ms) + var(--i,0)*55ms)}
 /* 總覽中段快速跳轉按鈕 */
 .jump button,.jump button:nth-child(n),.jump button.on,.jump button.on:nth-child(n){background:#434343!important;color:#E6B8AF!important;border-color:#434343!important;font-size:14px!important;font-weight:400!important}
 .jump button:active{background:#434343!important;color:#E6B8AF!important;animation:none!important}
@@ -580,7 +586,7 @@ html.fdlock{overflow:hidden;overscroll-behavior:none}#fdo{overscroll-behavior:co
 </div>
 </section>
 
-<div class="jump"><button data-j="s1">行程</button><button data-j="sf">航班</button><button data-j="s2">賽程</button><button data-j="s3">住宿</button><button data-j="s4">待辦</button><button data-j="s5">折價券</button></div>
+<hr class="dl" style="margin:20px -14px 16px">
 <h2 id="s1">🗓️ 行程</h2>
 <section class="card" id="ovplan"></section>
 <hr class="dl">
@@ -613,6 +619,7 @@ html.fdlock{overflow:hidden;overscroll-behavior:none}#fdo{overscroll-behavior:co
 <div id="dv" hidden></div>
 </main>
 
+<div class="jump" id="jumpbar"><button data-j="s1">行程</button><button data-j="sf">航班</button><button data-j="s2">賽程</button><button data-j="s3">住宿</button><button data-j="s4">待辦</button><button data-j="s5">折價券</button></div>
 <script src="hero.js"></script>
 <script>
 var D=[
@@ -798,6 +805,7 @@ x.s.forEach(function(s,k){var s3=s[3],s4=s[4],su="";H.forEach(function(hh,hi){va
 h+='</div>'+''+'<hr class="sep"><div class="lbr"><p class="lb">'+(v==12?"今日退房":"今晚住宿")+'</p>'+(SS.room[LD[v]]?'<span class="rbd"><small>房號</small>'+stEsc(SS.room[LD[v]])+'</span>':'')+'</div>'+hotDay(LD[v])+(NT[v]?'<p class="note">'+(v===5?'今早從 '+stEsc(hv(0).n1)+' 退房。':v===9?'今早從 '+stEsc(hv(1).n1)+' 退房。':NT[v])+'</p>':'')+'</section>';
 $("dv").innerHTML=h}
 if(top)scrollTo({top:0,behavior:rm()?"auto":"smooth"})}
+function jpA(h,d){if(!h||rm())return;var cs=[h];{var s=h.nextElementSibling;if(s)Array.prototype.forEach.call(s.children,function(c){cs.push(c)})}cs.forEach(function(c,i){c.classList.remove("jp");c.style.setProperty("--i",i);c.style.setProperty("--d",d+"ms");void c.offsetWidth;c.classList.add("jp");c.addEventListener("animationend",function f(){c.classList.remove("jp");c.removeEventListener("animationend",f)})})}
 // Navigation click delegation: overview, ledger, daily tabs and overview jump links.
 document.addEventListener("click",function(e){
  var tab=e.target.closest(".chip[data-i]");
@@ -807,7 +815,7 @@ document.addEventListener("click",function(e){
  var back=e.target.closest("[data-back-trip]");
  if(back){show("o",false);setTimeout(function(){var target=$("s1");if(target)target.scrollIntoView({behavior:rm()?"auto":"smooth",block:"start"});},30);return;}
  var jump=e.target.closest("[data-j]");
- if(jump){var target=$(jump.dataset.j);if(target)target.scrollIntoView({behavior:rm()?"auto":"smooth",block:"start"});}
+ if(jump){var jt=$(jump.dataset.j);if(cur!=="o"){show("o",false);if(jt){jt.scrollIntoView({behavior:"instant",block:"start"});jpA(jt,0)}}else if(jt){jt.scrollIntoView({behavior:rm()?"auto":"smooth",block:"start"});jpA(jt,420)}}
 });
 
 // 倒數：出發當天起改顯示「今天是行程的 DAY _」
